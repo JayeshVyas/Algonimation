@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { TrendingUp, MessageCircle, Check } from "lucide-react";
+import { GlowButton } from "@/components/ui/glow-button";
 
 const products = [
   {
@@ -20,25 +21,25 @@ const products = [
 
 export default function Products() {
   return (
-    <section id="products" className="py-20 bg-gradient-to-br from-gray-50 to-indigo-50">
+    <section id="products" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
+        <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-            Our <span className="bg-gradient-to-r from-purple-600 to-cyan-600 bg-clip-text text-transparent">Products</span>
+          <h2 className="text-4xl lg:text-5xl font-bold text-white mb-4">
+            Our <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">Products</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-xl text-slate-300 max-w-3xl mx-auto">
             Innovative AI-powered products designed to transform your business operations
           </p>
         </motion.div>
-        
+
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div 
+          <motion.div
             className="space-y-8"
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -69,14 +70,14 @@ export default function Products() {
                     </li>
                   ))}
                 </ul>
-                <button className={`bg-gradient-to-r ${product.gradient} text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition-all duration-300`}>
+                <GlowButton trigger="hover" className="font-semibold">
                   Learn More
-                </button>
+                </GlowButton>
               </motion.div>
             ))}
           </motion.div>
-          
-          <motion.div 
+
+          <motion.div
             className="relative"
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -113,20 +114,20 @@ export default function Products() {
                   ))}
                 </div>
               </div>
-              
+
               {/* Background decoration */}
               <div className="absolute inset-0 opacity-20">
-                <motion.div 
+                <motion.div
                   className="absolute top-10 left-10 w-20 h-20 bg-purple-400 rounded-full"
                   animate={{ scale: [1, 1.2, 1] }}
                   transition={{ duration: 4, repeat: Infinity }}
                 />
-                <motion.div 
+                <motion.div
                   className="absolute bottom-10 right-10 w-16 h-16 bg-cyan-400 rounded-full"
                   animate={{ scale: [1, 1.2, 1] }}
                   transition={{ duration: 4, repeat: Infinity, delay: 2 }}
                 />
-                <motion.div 
+                <motion.div
                   className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-gradient-to-br from-indigo-300 to-purple-300 rounded-full"
                   animate={{ scale: [1, 1.1, 1] }}
                   transition={{ duration: 4, repeat: Infinity, delay: 4 }}

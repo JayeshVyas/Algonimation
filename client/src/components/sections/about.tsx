@@ -9,7 +9,7 @@ const values = [
 
 export default function About() {
   return (
-    <section id="about" className="py-20 bg-white">
+    <section id="about" className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <motion.div 
@@ -19,14 +19,14 @@ export default function About() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900">
+            <h2 className="text-4xl lg:text-5xl font-bold text-white">
               About <span className="gradient-text">Algonimation</span>
             </h2>
-            <p className="text-xl text-gray-600 leading-relaxed">
+            <p className="text-xl text-slate-200 leading-relaxed">
               We are a forward-thinking technology company dedicated to creating innovative solutions 
               that transform businesses and drive digital transformation across industries.
             </p>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-slate-300 leading-relaxed">
               Founded with a vision to bridge the gap between cutting-edge technology and practical 
               business applications, Algonimation has grown to become a trusted partner for companies 
               seeking excellence in digital solutions. Our team of experienced professionals combines 

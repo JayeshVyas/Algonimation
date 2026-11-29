@@ -26,7 +26,7 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white py-16">
+    <footer className="bg-gray-950/75 backdrop-blur-sm border-t border-white/10 text-white py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-4 gap-8">
           <motion.div 
@@ -36,7 +36,7 @@ export default function Footer() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <Logo />
+            <Logo variant="static" className="w-[144px] sm:w-[160px]" />
             <p className="text-gray-400">
               Innovation in technology, excellence in delivery. Transforming businesses through cutting-edge solutions.
             </p>

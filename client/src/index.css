@@ -66,11 +66,12 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased bg-[#06070a] text-foreground;
     font-family: 'Inter', sans-serif;
   }
   
   html {
+    background-color: #06070a;
     scroll-behavior: smooth;
   }
 }
@@ -148,4 +149,29 @@
 
 .animate-gradient {
   animation: gradient-shift 8s linear infinite;
+}
+
+/* Hide native cursor only while SmoothCursor is actively enabled, initialized, and over custom-cursor surfaces */
+html[data-smooth-cursor="active"],
+html[data-smooth-cursor="active"] * {
+  cursor: none !important;
+}
+
+html[data-smooth-cursor="active"] input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]),
+html[data-smooth-cursor="active"] textarea,
+html[data-smooth-cursor="active"] [contenteditable="true"],
+html[data-smooth-cursor="active"] [contenteditable=""] {
+  cursor: text !important;
+}
+
+html[data-smooth-cursor="active"] select,
+html[data-smooth-cursor="active"] video[controls],
+html[data-smooth-cursor="active"] iframe,
+html[data-smooth-cursor="active"] [data-native-cursor] {
+  cursor: auto !important;
+}
+
+html[data-smooth-cursor="active"] [disabled],
+html[data-smooth-cursor="active"] [aria-disabled="true"] {
+  cursor: not-allowed !important;
 }

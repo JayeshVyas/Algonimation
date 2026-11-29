@@ -66,11 +66,11 @@ export default function ServiceDetailPage() {
         ogImage={`https://algonimation.in${meta.image}`}
       />
       <Navigation />
-      <main className="py-20 px-4 md:px-8 max-w-6xl mx-auto">
+      <main className="py-20 pt-28 px-4 md:px-8 max-w-6xl mx-auto text-white">
         <h1 className="text-4xl font-bold mb-6">{formattedServiceName}</h1>
-        <div className="prose max-w-none">
+        <div className="prose prose-invert max-w-none">
           {/* Service specific content would go here */}
-          <p className="text-lg">Detailed information about our {service?.split("-").join(" ")} services.</p>
+          <p className="text-lg text-slate-300">Detailed information about our {service?.split("-").join(" ")} services.</p>
         </div>
       </main>
       <Footer />
