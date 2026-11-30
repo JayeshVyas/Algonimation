@@ -37,7 +37,7 @@ export interface Contact01Props {
 }
 
 const fieldControlClass =
-  "h-11 rounded-lg border-[#292632] bg-[#1c1b28]/90 text-sm text-[#f5f5f7] placeholder:text-[#9995a6] focus-visible:border-[#7951e8] focus-visible:ring-2 focus-visible:ring-[#7951e8]/30 focus-visible:ring-offset-0";
+  "h-11 rounded-lg border-[rgba(217,220,225,0.18)] bg-[#1C1D21]/90 text-sm text-[#F5F5F7] placeholder:text-[#71747C] focus-visible:border-[#D9DCE1] focus-visible:ring-2 focus-visible:ring-[#D9DCE1]/25 focus-visible:ring-offset-0";
 
 export default function Contact01({
   form,
@@ -49,19 +49,19 @@ export default function Contact01({
   return (
     <div
       className={cn(
-        "min-w-0 rounded-2xl border border-[#292632] bg-[#101017]/95 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.65)] backdrop-blur-md sm:p-8",
+        "min-w-0 rounded-2xl border border-[rgba(217,220,225,0.20)] bg-[#101114]/95 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.65)] backdrop-blur-md sm:p-8",
         className
       )}
     >
-      <div className="mb-6 flex items-center gap-3.5 border-b border-[#292632] pb-5">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[#292632] bg-[#1c1b28] text-[#f5f5f7]">
-          <Mail className="size-4 text-[#7951e8]" />
+      <div className="mb-6 flex items-center gap-3.5 border-b border-[rgba(217,220,225,0.16)] pb-5">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[rgba(217,220,225,0.20)] bg-[#1C1D21] text-[#F5F5F7]">
+          <Mail className="size-4 text-[#D9DCE1]" />
         </span>
         <div className="min-w-0">
-          <h3 className="text-lg font-semibold tracking-tight text-[#f5f5f7]">
+          <h3 className="text-lg font-semibold tracking-tight text-[#F5F5F7]">
             Send us a message
           </h3>
-          <p className="text-xs sm:text-sm text-[#9995a6]">
+          <p className="text-xs sm:text-sm text-[#B4B7BE]">
             Drop us a note and we&apos;ll get back within one business day.
           </p>
         </div>
@@ -167,16 +167,16 @@ export default function Contact01({
                 <FormLabel className="text-sm font-medium text-[#f5f5f7]">Service Interest</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value || ""}>
                   <FormControl>
-                    <SelectTrigger className="h-11 rounded-lg border-[#292632] bg-[#1c1b28]/90 text-sm text-[#f5f5f7] data-[placeholder]:text-[#9995a6] focus:border-[#7951e8] focus:ring-2 focus:ring-[#7951e8]/30 focus:ring-offset-0">
+                    <SelectTrigger className="h-11 rounded-lg border-[rgba(217,220,225,0.18)] bg-[#1C1D21]/90 text-sm text-[#F5F5F7] data-[placeholder]:text-[#71747C] focus:border-[#D9DCE1] focus:ring-2 focus:ring-[#D9DCE1]/25 focus:ring-offset-0">
                       <SelectValue placeholder="Select a service" />
                     </SelectTrigger>
                   </FormControl>
-                  <SelectContent className="border-[#292632] bg-[#101017] text-[#f5f5f7]">
+                  <SelectContent className="border-[rgba(217,220,225,0.20)] bg-[#101114] text-[#F5F5F7]">
                     {serviceOptions.map((option) => (
                       <SelectItem
                         key={option.value}
                         value={option.value}
-                        className="focus:bg-[#1c1b28] focus:text-[#f5f5f7]"
+                        className="focus:bg-[#1C1D21] focus:text-[#F5F5F7]"
                       >
                         {option.label}
                       </SelectItem>
@@ -193,12 +193,12 @@ export default function Contact01({
             name="message"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-sm font-medium text-[#f5f5f7]">Message</FormLabel>
+                <FormLabel className="text-sm font-medium text-[#F5F5F7]">Message</FormLabel>
                 <FormControl>
                   <Textarea
                     placeholder="Tell us about your project..."
                     rows={4}
-                    className="rounded-lg border-[#292632] bg-[#1c1b28]/90 px-3 py-2 text-sm text-[#f5f5f7] placeholder:text-[#9995a6] focus-visible:border-[#7951e8] focus-visible:ring-2 focus-visible:ring-[#7951e8]/30 focus-visible:ring-offset-0"
+                    className="rounded-lg border-[rgba(217,220,225,0.18)] bg-[#1C1D21]/90 px-3 py-2 text-sm text-[#F5F5F7] placeholder:text-[#71747C] focus-visible:border-[#D9DCE1] focus-visible:ring-2 focus-visible:ring-[#D9DCE1]/25 focus-visible:ring-offset-0"
                     {...field}
                   />
                 </FormControl>
@@ -218,9 +218,9 @@ export default function Contact01({
             {!isPending && <ArrowRight className="size-4" />}
           </GlowButton>
 
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#292632] pt-4 text-xs text-[#9995a6]">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(217,220,225,0.16)] pt-4 text-xs text-[#B4B7BE]">
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="size-3.5 text-[#9995a6]" />
+              <Clock className="size-3.5 text-[#B4B7BE]" />
               Replies in &lt; 24h, business days
             </span>
             <span className="inline-flex items-center gap-1.5">

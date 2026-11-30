@@ -94,10 +94,10 @@ export function FAQHeader({ title, subtitle, description }: FAQHeaderProps) {
     <div className="relative z-10 flex flex-col items-center justify-center text-center">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-44 left-1/2 z-0 h-[360px] w-[min(640px,95vw)] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#3B2CFF]/15 via-[#7951E8]/15 to-[#F050FF]/10 blur-3xl"
+        className="pointer-events-none absolute -top-44 left-1/2 z-0 h-[360px] w-[min(640px,95vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(217,220,225,0.12)_0%,transparent_70%)] blur-3xl"
       />
       {subtitle && (
-        <span className="relative z-10 mb-3 inline-flex items-center rounded-full border border-[#292632] bg-[#111119]/85 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#00DCFF]">
+        <span className="relative z-10 mb-3 inline-flex items-center rounded-full border border-[rgba(217,220,225,0.20)] bg-[#101114]/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#D9DCE1]">
           {subtitle}
         </span>
       )}
@@ -105,7 +105,7 @@ export function FAQHeader({ title, subtitle, description }: FAQHeaderProps) {
         {title}
       </h2>
       {description && (
-        <p className="relative z-10 mt-4 max-w-2xl text-base sm:text-lg text-[#B3B0C2]">
+        <p className="relative z-10 mt-4 max-w-2xl text-base sm:text-lg text-[#B4B7BE]">
           {description}
         </p>
       )}
@@ -172,10 +172,10 @@ export function FAQTabs({
             onClick={() => setSelected(key)}
             onKeyDown={(e) => handleKeyDown(e, index)}
             className={cn(
-              "relative overflow-hidden whitespace-nowrap rounded-lg border px-4 py-2 text-sm font-medium transition-colors duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00DCFF]",
+              "relative overflow-hidden whitespace-nowrap rounded-lg border px-4 py-2 text-sm font-medium transition-colors duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9DCE1]",
               isSelected
-                ? "border-[#7951E8] text-[#F5F5F7] shadow-[0_8px_28px_rgba(121,81,232,0.32)]"
-                : "border-[#292632] bg-[#111119]/85 text-[#B3B0C2] hover:border-[#7951E8]/60 hover:text-[#F5F5F7]"
+                ? "border-[#F5F5F7]/65 text-[#08090B] font-semibold shadow-[0_8px_28px_rgba(217,220,225,0.16)]"
+                : "border-[rgba(217,220,225,0.18)] bg-[#101114]/90 text-[#B4B7BE] hover:border-[#D9DCE1]/45 hover:text-[#F5F5F7]"
             )}
           >
             <span className="relative z-10">{label}</span>
@@ -187,7 +187,7 @@ export function FAQTabs({
                   animate={{ y: "0%" }}
                   exit={reducedMotion ? undefined : { y: "100%" }}
                   transition={reducedMotion ? { duration: 0 } : { duration: 0.5, ease: "backIn" }}
-                  className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-[#3B2CFF] via-[#7951E8] to-[#F050FF]"
+                  className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(135deg,#F5F5F7_0%,#D9DCE1_45%,#B4B7BE_100%)]"
                 />
               )}
             </AnimatePresence>
@@ -231,7 +231,7 @@ export function FAQList({
           className="space-y-3.5 sm:space-y-4"
         >
           {activeQuestions.length === 0 ? (
-            <div className="rounded-2xl border border-[#292632] bg-[#111119]/90 p-6 text-center text-sm text-[#B3B0C2]">
+            <div className="rounded-2xl border border-[rgba(217,220,225,0.18)] bg-[#101114]/90 p-6 text-center text-sm text-[#B4B7BE]">
               No questions are currently available in this category.
             </div>
           ) : (
@@ -268,8 +268,8 @@ export function FAQItem({ entry, reducedMotion, onToggleComplete }: FAQItemProps
       className={cn(
         "group rounded-2xl border backdrop-blur-md transition-colors duration-200",
         isOpen
-          ? "border-[#7951E8]/65 bg-[#1E192E]/95 shadow-[0_12px_36px_rgba(59,44,255,0.14)]"
-          : "border-[#292632] bg-[#111119]/92 hover:border-[#7951E8]/40"
+          ? "border-[#D9DCE1]/45 bg-[#1C1D21]/95 shadow-[0_12px_36px_rgba(217,220,225,0.08)]"
+          : "border-[rgba(217,220,225,0.18)] bg-[#101114]/92 hover:border-[#D9DCE1]/35"
       )}
     >
       <button
@@ -278,19 +278,19 @@ export function FAQItem({ entry, reducedMotion, onToggleComplete }: FAQItemProps
         aria-expanded={isOpen}
         aria-controls={panelId}
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between gap-4 p-5 sm:p-6 text-left rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00DCFF]"
+        className="flex w-full items-center justify-between gap-4 p-5 sm:p-6 text-left rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9DCE1]"
       >
         <span
           className={cn(
             "text-base sm:text-lg font-medium leading-snug transition-colors",
-            isOpen ? "text-[#F5F5F7]" : "text-[#E4E2EC] group-hover:text-[#F5F5F7]"
+            isOpen ? "text-[#F5F5F7]" : "text-[#D9DCE1] group-hover:text-[#F5F5F7]"
           )}
         >
           {entry.question}
         </span>
         <motion.span
           aria-hidden="true"
-          className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full border border-[#292632] bg-[#06070A]/60"
+          className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(217,220,225,0.18)] bg-[#08090B]/70"
           variants={{
             open: { rotate: "45deg" },
             closed: { rotate: "0deg" },
@@ -300,7 +300,7 @@ export function FAQItem({ entry, reducedMotion, onToggleComplete }: FAQItemProps
           <Plus
             className={cn(
               "h-4 w-4 transition-colors",
-              isOpen ? "text-[#00DCFF]" : "text-[#B3B0C2] group-hover:text-[#F5F5F7]"
+              isOpen ? "text-[#F5F5F7]" : "text-[#B4B7BE] group-hover:text-[#F5F5F7]"
             )}
           />
         </motion.span>
@@ -320,7 +320,7 @@ export function FAQItem({ entry, reducedMotion, onToggleComplete }: FAQItemProps
         onAnimationComplete={() => onToggleComplete?.()}
         className="overflow-hidden px-5 sm:px-6"
       >
-        <p className="text-sm sm:text-base leading-relaxed text-[#B3B0C2] border-t border-[#292632]/80 pt-3.5">
+        <p className="text-sm sm:text-base leading-relaxed text-[#B4B7BE] border-t border-[rgba(217,220,225,0.14)] pt-3.5">
           {entry.answer}
         </p>
       </motion.div>

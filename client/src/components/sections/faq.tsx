@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
 import { FAQ as FAQTabsSection, type FAQCategories, type FAQDataMap } from "@/components/ui/faq-tabs";
@@ -105,7 +106,7 @@ export default function FAQ() {
       title={
         <>
           Frequently Asked{" "}
-          <span className="bg-gradient-to-r from-[#00DCFF] via-[#7951E8] to-[#F050FF] bg-clip-text text-transparent">
+          <span className="bg-[linear-gradient(135deg,#F5F5F7_0%,#D9DCE1_35%,#B4B7BE_65%,#71747C_100%)] bg-clip-text text-transparent">
             Questions
           </span>
         </>
@@ -115,10 +116,10 @@ export default function FAQ() {
       faqData={FAQ_DATA}
       onContentHeightChange={handleHeightChange}
       footer={
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-[#292632] bg-[#111119]/90 px-6 py-5 backdrop-blur-md">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-[rgba(217,220,225,0.20)] bg-[#101114]/92 px-6 py-5 backdrop-blur-md">
           <div className="text-center sm:text-left">
             <p className="text-base font-semibold text-[#F5F5F7]">Have a specific project in mind?</p>
-            <p className="text-sm text-[#B3B0C2]">
+            <p className="text-sm text-[#B4B7BE]">
               Reach out for a free consultation tailored to your goals.
             </p>
           </div>

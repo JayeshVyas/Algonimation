@@ -25,7 +25,7 @@ const NEAR = 0.35,
   FAR = 3.4;
 
 export function WaveMesh({
-  colors = ["#06070a", "#c9d6ea", "#f0b37a"],
+  colors = ["#08090B", "#B4B7BE", "#D9DCE1"],
   crests = false,
   className = "",
   children,

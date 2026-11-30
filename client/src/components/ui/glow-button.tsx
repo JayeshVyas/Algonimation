@@ -252,7 +252,7 @@ function useGlowRim<T extends HTMLElement>(
   {
     trigger = "always",
     duration = 5.4,
-    colors = ["#3b2cff", "#f050ff"],
+    colors = ["#B4B7BE", "#71747C"],
     disabled = false,
   }: GlowButtonOptions & { disabled?: boolean }
 ) {
@@ -375,7 +375,7 @@ function GlowRimLayers({ children }: { children: React.ReactNode }) {
 
 /** Black pill button whose rim carries soft white, blue and magenta lights that sweep round and settle. */
 export const GlowButton = React.forwardRef<HTMLButtonElement, GlowButtonProps>(function GlowButton(
-  { trigger = "always", duration = 5.4, colors = ["#3b2cff", "#f050ff"], type = "button", className, children, ...props },
+  { trigger = "always", duration = 5.4, colors = ["#B4B7BE", "#71747C"], type = "button", className, children, ...props },
   ref
 ) {
   const local = React.useRef<HTMLButtonElement>(null)
@@ -394,7 +394,7 @@ export const GlowButtonLink = React.forwardRef<HTMLAnchorElement, GlowButtonLink
   {
     trigger = "always",
     duration = 5.4,
-    colors = ["#3b2cff", "#f050ff"],
+    colors = ["#B4B7BE", "#71747C"],
     disabled = false,
     className,
     children,

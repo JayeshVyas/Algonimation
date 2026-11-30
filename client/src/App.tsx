@@ -14,9 +14,9 @@ import ServiceDetailPage from "@/pages/services/[service]";
 import NotFound from "@/pages/not-found";
 
 const WAVE_MESH_NIGHT_COLORS: [string, string, string] = [
-  "#06070a",
-  "#c9d6ea",
-  "#f0b37a",
+  "#08090B",
+  "#B4B7BE",
+  "#D9DCE1",
 ];
 
 function Router() {

@@ -48,9 +48,9 @@ function Bubble({
     <div
       className={cn(
         "rounded-2xl",
-        variant === "muted" && "bg-[#1c1b28] border border-[#292632] text-[#f5f5f7]",
-        variant === "ghost" && "bg-transparent text-[#f5f5f7]",
-        variant === "default" && "bg-[#7951e8] text-[#f5f5f7]",
+        variant === "muted" && "bg-[#1C1D21] border border-[rgba(217,220,225,0.18)] text-[#F5F5F7]",
+        variant === "ghost" && "bg-transparent text-[#F5F5F7]",
+        variant === "default" && "bg-[#34363B] text-[#F5F5F7]",
         className
       )}
       {...props}
@@ -131,7 +131,7 @@ function FormattedResponseText({
             {idx < parts.length - 1 && (
               <a
                 href={`mailto:${email}`}
-                className="text-[#f050ff] hover:text-[#f5f5f7] underline underline-offset-2 transition-colors"
+                className="text-[#D9DCE1] hover:text-[#F5F5F7] underline underline-offset-2 transition-colors"
               >
                 {email}
               </a>
@@ -158,7 +158,7 @@ function FormattedResponseText({
               {hasEmail ? (
                 <a
                   href={`mailto:${email}`}
-                  className="text-[#f050ff] hover:text-[#f5f5f7] underline underline-offset-2 transition-colors"
+                  className="text-[#D9DCE1] hover:text-[#F5F5F7] underline underline-offset-2 transition-colors"
                 >
                   {word}
                 </a>
@@ -191,7 +191,7 @@ const ChatInput = memo(({ onSend, disabled }: { onSend: (v: string) => void; dis
   };
 
   return (
-    <InputGroup className="flex w-full items-center justify-between gap-2 rounded-xl border border-[#292632] bg-[#1c1b28] px-3.5 py-2.5 h-auto shadow-sm focus-within:border-[#7951e8]/80">
+    <InputGroup className="flex w-full items-center justify-between gap-2 rounded-xl border border-[rgba(217,220,225,0.18)] bg-[#1C1D21] px-3.5 py-2.5 h-auto shadow-sm focus-within:border-[#D9DCE1]/65">
       <InputGroupInput
         value={input}
         onChange={(e) => setInput(e.target.value)}
@@ -199,20 +199,20 @@ const ChatInput = memo(({ onSend, disabled }: { onSend: (v: string) => void; dis
         placeholder="Ask about Algonimation services..."
         aria-label="Message Algonimation Assistant"
         disabled={disabled}
-        className="w-full h-auto p-0 text-sm text-[#f5f5f7] placeholder:text-[#9995a6] disabled:opacity-60"
+        className="w-full h-auto p-0 text-sm text-[#F5F5F7] placeholder:text-[#71747C] disabled:opacity-60"
       />
       <InputGroupButton
         type="button"
         onClick={handleSend}
         disabled={!input.trim() || disabled}
         size="icon-xs"
-        className="h-7 w-7 shrink-0 rounded-full bg-gradient-to-r from-[#3b2cff] to-[#7951e8] text-[#f5f5f7] hover:brightness-110 disabled:opacity-40 cursor-pointer transition-all"
+        className="h-7 w-7 shrink-0 rounded-full bg-[linear-gradient(135deg,#F5F5F7_0%,#D9DCE1_45%,#B4B7BE_100%)] text-[#08090B] hover:brightness-110 disabled:opacity-40 cursor-pointer transition-all"
         aria-label="Send message"
       >
         {disabled ? (
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#f5f5f7]" />
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#08090B]" />
         ) : (
-          <ArrowUp className="h-3.5 w-3.5 text-[#f5f5f7]" />
+          <ArrowUp className="h-3.5 w-3.5 text-[#08090B]" />
         )}
       </InputGroupButton>
     </InputGroup>
@@ -244,11 +244,11 @@ export function AssistantChat({
   }, [messages.length, status, reducedMotion]);
 
   return (
-    <div className="flex flex-1 min-h-0 w-full flex-col p-3 bg-[#06070a]">
-      <div className="flex flex-1 min-h-0 w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#292632] bg-[#101017]">
+    <div className="flex flex-1 min-h-0 w-full flex-col p-3 bg-[#08090B]">
+      <div className="flex flex-1 min-h-0 w-full flex-col justify-between overflow-hidden rounded-2xl border border-[rgba(217,220,225,0.18)] bg-[#101114]">
         <div
           ref={scrollRef}
-          className="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-3 [scrollbar-width:thin] [scrollbar-color:#292632_transparent]"
+          className="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-3 [scrollbar-width:thin] [scrollbar-color:#34363B_transparent]"
         >
           <MessageGroup>
             {messages.map((msg) => {
@@ -260,7 +260,7 @@ export function AssistantChat({
                       <BubbleContent
                         className={cn(
                           "text-[13px] leading-relaxed break-words",
-                          msg.isBot ? "px-1 py-0.5 text-[#f5f5f7]" : "px-3.5 py-2 text-[#f5f5f7]"
+                          msg.isBot ? "px-1 py-0.5 text-[#F5F5F7]" : "px-3.5 py-2 text-[#F5F5F7]"
                         )}
                       >
                         {msg.isBot ? (
@@ -284,16 +284,16 @@ export function AssistantChat({
                 className="py-1 px-1"
               >
                 <Marker className="flex items-center gap-2">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#7951e8]" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D9DCE1]" />
                   <MarkerContent>
                     {reducedMotion ? (
-                      <span className="text-xs font-medium text-[#9995a6]">Thinking...</span>
+                      <span className="text-xs font-medium text-[#B4B7BE]">Thinking...</span>
                     ) : (
                       <motion.span
                         className="bg-clip-text text-xs font-medium text-transparent"
                         style={{
                           backgroundImage:
-                            "linear-gradient(90deg, #9995a6 35%, #f5f5f7 50%, #9995a6 65%)",
+                            "linear-gradient(90deg, #71747C 35%, #F5F5F7 50%, #71747C 65%)",
                           backgroundSize: "200% 100%",
                           WebkitBackgroundClip: "text",
                         }}
@@ -316,7 +316,7 @@ export function AssistantChat({
                   variant="ghost"
                   size="sm"
                   onClick={onRetry}
-                  className="h-7 px-2 text-xs text-[#f5f5f7] hover:bg-white/10 shrink-0"
+                  className="h-7 px-2 text-xs text-[#F5F5F7] hover:bg-white/10 shrink-0"
                 >
                   <RotateCcw className="h-3 w-3 mr-1" />
                   Retry
@@ -327,7 +327,7 @@ export function AssistantChat({
 
           {messages.length <= 1 && (
             <div className="pt-2 space-y-2">
-              <p className="text-[11px] font-medium uppercase tracking-wider text-[#9995a6] px-1">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-[#B4B7BE] px-1">
                 Suggested topics
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -337,7 +337,7 @@ export function AssistantChat({
                     type="button"
                     onClick={() => onSend(question)}
                     disabled={status === "thinking"}
-                    className="text-left text-xs px-2.5 py-1.5 rounded-lg bg-[#1c1b28] border border-[#292632] text-[#f5f5f7]/90 hover:border-[#7951e8]/70 hover:text-[#f5f5f7] transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7951e8]"
+                    className="text-left text-xs px-2.5 py-1.5 rounded-lg bg-[#1C1D21] border border-[rgba(217,220,225,0.16)] text-[#D9DCE1] hover:border-[#D9DCE1]/55 hover:text-[#F5F5F7] transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9DCE1]"
                   >
                     {question}
                   </button>
@@ -347,7 +347,7 @@ export function AssistantChat({
           )}
         </div>
 
-        <div className="shrink-0 p-3 pt-2 border-t border-[#292632] bg-[#101017]">
+        <div className="shrink-0 p-3 pt-2 border-t border-[rgba(217,220,225,0.16)] bg-[#101114]">
           <ChatInput onSend={onSend} disabled={status === "thinking"} />
         </div>
       </div>

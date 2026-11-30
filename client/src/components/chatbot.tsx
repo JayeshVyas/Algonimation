@@ -266,15 +266,15 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
           type="button"
           onClick={openChat}
           aria-label={isMinimized || hasConversation ? "Continue Algonimation Assistant chat" : "Open Algonimation Assistant"}
-          className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 rounded-full border border-[#292632] bg-[#101017]/95 px-4 py-3 text-sm font-medium text-[#f5f5f7] shadow-[0_8px_30px_rgba(59,44,255,0.28)] backdrop-blur-md hover:border-[#7951e8] hover:shadow-[0_8px_36px_rgba(121,81,232,0.42)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7951e8]"
+          className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 rounded-full border border-[rgba(217,220,225,0.20)] bg-[#101114]/95 px-4 py-3 text-sm font-medium text-[#F5F5F7] shadow-[0_8px_30px_rgba(217,220,225,0.12)] backdrop-blur-md hover:border-[#D9DCE1]/55 hover:shadow-[0_8px_36px_rgba(217,220,225,0.18)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9DCE1]"
           whileHover={reducedMotion ? undefined : { scale: 1.04 }}
           whileTap={reducedMotion ? undefined : { scale: 0.96 }}
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
         >
-          <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-tr from-[#3b2cff] via-[#7951e8] to-[#f050ff]">
-            <MessageCircle className="h-3.5 w-3.5 text-[#f5f5f7]" />
+          <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-[linear-gradient(135deg,#F5F5F7_0%,#D9DCE1_35%,#B4B7BE_65%,#71747C_100%)]">
+            <MessageCircle className="h-3.5 w-3.5 text-[#08090B]" />
           </span>
           <span className="hidden sm:inline whitespace-nowrap">
             {isMinimized || hasConversation ? "Continue chat" : "Chat with us"}
@@ -298,10 +298,10 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reducedMotion ? undefined : { opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:bottom-5 sm:right-5 z-50 flex flex-col w-auto sm:w-[min(410px,calc(100vw-2.5rem))] h-[min(82dvh,560px)] sm:h-[min(560px,calc(100dvh-5.5rem))] rounded-2xl border border-[#292632] bg-[#06070a]/95 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.75)] overflow-hidden"
+            className="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:bottom-5 sm:right-5 z-50 flex flex-col w-auto sm:w-[min(410px,calc(100vw-2.5rem))] h-[min(82dvh,560px)] sm:h-[min(560px,calc(100dvh-5.5rem))] rounded-2xl border border-[rgba(217,220,225,0.20)] bg-[#08090B]/95 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.75)] overflow-hidden"
           >
             {/* Header with static Algonimation SVG Logo */}
-            <header className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 border-b border-[#292632] bg-[#101017]">
+            <header className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 border-b border-[rgba(217,220,225,0.16)] bg-[#101114]">
               <div className="flex items-center gap-3 min-w-0">
                 <img
                   src="/algonimation-logo.svg"
@@ -312,10 +312,10 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
                   loading="eager"
                 />
                 <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-[#f5f5f7] leading-tight truncate">
+                  <h3 className="text-sm font-semibold text-[#F5F5F7] leading-tight truncate">
                     Algonimation Assistant
                   </h3>
-                  <p className="text-[11px] text-[#9995a6] leading-tight truncate">
+                  <p className="text-[11px] text-[#B4B7BE] leading-tight truncate">
                     AI-powered assistance
                   </p>
                 </div>
@@ -328,7 +328,7 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
                     onClick={handleClearHistory}
                     aria-label="Reset conversation"
                     title="Reset conversation"
-                    className="h-8 w-8 rounded-lg inline-flex items-center justify-center text-[#9995a6] hover:text-[#f5f5f7] hover:bg-[#1c1b28] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7951e8]"
+                    className="h-8 w-8 rounded-lg inline-flex items-center justify-center text-[#B4B7BE] hover:text-[#F5F5F7] hover:bg-[#1C1D21] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9DCE1]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                   </button>
@@ -338,7 +338,7 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
                   onClick={minimizeChat}
                   aria-label="Minimize assistant"
                   title="Minimize assistant"
-                  className="h-8 w-8 rounded-lg inline-flex items-center justify-center text-[#9995a6] hover:text-[#f5f5f7] hover:bg-[#1c1b28] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7951e8]"
+                  className="h-8 w-8 rounded-lg inline-flex items-center justify-center text-[#B4B7BE] hover:text-[#F5F5F7] hover:bg-[#1C1D21] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9DCE1]"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -347,7 +347,7 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
                   onClick={closeChat}
                   aria-label="Close assistant"
                   title="Close assistant"
-                  className="h-8 w-8 rounded-lg inline-flex items-center justify-center text-[#9995a6] hover:text-[#f5f5f7] hover:bg-[#1c1b28] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7951e8]"
+                  className="h-8 w-8 rounded-lg inline-flex items-center justify-center text-[#B4B7BE] hover:text-[#F5F5F7] hover:bg-[#1C1D21] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9DCE1]"
                 >
                   <X className="h-4 w-4" />
                 </button>

@@ -73,15 +73,15 @@ export const DefaultCursorSVG: FC = () => {
       className="block w-[26px] h-[28px]"
       style={{
         filter:
-          "drop-shadow(0 2px 6px rgba(121, 81, 232, 0.45)) drop-shadow(0 1px 2px rgba(6, 7, 10, 0.85))",
+          "drop-shadow(0 2px 6px rgba(217, 220, 225, 0.3)) drop-shadow(0 1px 2px rgba(8, 9, 11, 0.85))",
       }}
     >
       <defs>
         <linearGradient id={gradientId} x1="6" y1="4" x2="44" y2="46" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#00DCFF" />
-          <stop offset="36%" stopColor="#3B2CFF" />
-          <stop offset="72%" stopColor="#7951E8" />
-          <stop offset="100%" stopColor="#F050FF" />
+          <stop offset="0%" stopColor="#F5F5F7" />
+          <stop offset="35%" stopColor="#D9DCE1" />
+          <stop offset="65%" stopColor="#B4B7BE" />
+          <stop offset="100%" stopColor="#71747C" />
         </linearGradient>
       </defs>
       <path
@@ -90,7 +90,7 @@ export const DefaultCursorSVG: FC = () => {
       />
       <path
         d="M43.7146 40.6933L28.5431 6.34306C27.3556 3.65428 23.5772 3.69516 22.3668 6.32755L6.57226 40.6778C5.3134 43.4156 7.97238 46.298 10.803 45.2549L24.7662 40.109C25.0221 40.0147 25.2999 40.0156 25.5494 40.1082L39.4193 45.254C42.2261 46.2953 44.9254 43.4347 43.7146 40.6933Z"
-        stroke="#FFFFFF"
+        stroke="#F5F5F7"
         strokeWidth={2.25825}
       />
     </svg>

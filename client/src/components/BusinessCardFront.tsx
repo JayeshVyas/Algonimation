@@ -94,14 +94,14 @@ export function BusinessCardChrome({ animateLogo = false }: BusinessCardChromePr
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
-        {/* Left cyan accent strip */}
-        <path d="M 0 0 L 29.5 0 L 29.5 245.5 L 0 259 Z" fill="#2daae0" fillOpacity="0.93" />
-        {/* Left white angled band */}
-        <path d="M 0 259 L 29.5 245.5 L 29.5 297.5 L 0 313 Z" fill="#f2f4f6" fillOpacity="0.94" />
-        {/* Bottom white angled strip */}
-        <path d="M 69 528 L 320 528 L 320 559 L 54.5 559 Z" fill="#f2f4f6" fillOpacity="0.95" />
-        {/* Cyan horizontal divider */}
-        <rect x="49" y="244.5" width="242" height="1.75" fill="#29a7da" />
+        {/* Left metallic steel-silver accent strip */}
+        <path d="M 0 0 L 29.5 0 L 29.5 245.5 L 0 259 Z" fill="#8C909A" fillOpacity="0.93" />
+        {/* Left platinum angled band */}
+        <path d="M 0 259 L 29.5 245.5 L 29.5 297.5 L 0 313 Z" fill="#D9DCE1" fillOpacity="0.94" />
+        {/* Bottom platinum angled strip */}
+        <path d="M 69 528 L 320 528 L 320 559 L 54.5 559 Z" fill="#D9DCE1" fillOpacity="0.95" />
+        {/* Metallic silver horizontal divider */}
+        <rect x="49" y="244.5" width="242" height="1.75" fill="#B4B7BE" />
       </svg>
 
       <div className="algonimation-card-logo-crop" aria-hidden="true">
