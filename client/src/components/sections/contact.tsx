@@ -10,7 +10,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
-import AlgonimationBusinessCard from "@/components/AlgonimationBusinessCard";
+import AlgonimationGlassReveal from "@/components/ui/liquid-glass-logo-reveal";
 
 const contactFormSchema = insertContactSubmissionSchema.extend({
   email: z.string().email("Please enter a valid email address"),
@@ -135,7 +135,7 @@ export default function Contact() {
             />
           </motion.div>
 
-          {/* Interactive Reflective Business Card */}
+          {/* Interactive Liquid Glass Logo Reveal */}
           <motion.div
             className="w-full min-w-0 flex flex-col items-center justify-center py-4"
             initial={reducedMotion ? false : { opacity: 0, x: 32 }}
@@ -143,7 +143,7 @@ export default function Contact() {
             transition={{ duration: 0.7 }}
             viewport={{ once: true, amount: 0.2 }}
           >
-            <AlgonimationBusinessCard />
+            <AlgonimationGlassReveal />
           </motion.div>
         </div>
 
