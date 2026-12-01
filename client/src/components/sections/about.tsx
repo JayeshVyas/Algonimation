@@ -164,11 +164,11 @@ export default function About() {
               <div className="relative z-10 flex items-center justify-between gap-3 border-b border-[rgba(217,220,225,0.16)] pb-5 mb-6">
                 <div className="flex items-center gap-3 min-w-0">
                   <img
-                    src="/algonimation-logo.svg"
+                    src="/algonimation-logo.png"
                     alt="Algonimation"
-                    width={431}
-                    height={283}
-                    className="h-8 w-auto object-contain shrink-0"
+                    width={1024}
+                    height={864}
+                    className="h-10 w-auto object-contain shrink-0"
                     loading="lazy"
                   />
                   <div className="min-w-0">

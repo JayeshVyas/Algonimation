@@ -159,9 +159,19 @@ const LOOKS: Record<Look, Settings> = {
 const TEX = 1024;
 const BOX = 0.78;
 
+interface LogoBounds {
+  cxFrac: number;
+  cyFrac: number;
+  bwFrac: number;
+  bhFrac: number;
+  sw: number;
+  sh: number;
+}
+
 interface LogoData {
   canvas: HTMLCanvasElement;
   sdf: Float32Array;
+  bounds: LogoBounds;
 }
 
 function loadImage(src: string) {
@@ -227,7 +237,7 @@ function fitToTexture(source: CanvasImageSource, sw: number, sh: number) {
     for (let x = 0; x < TEX; x++) {
       const i = (y * TEX + x) * 4;
       const a = opaque ? keyAlpha(d[i], d[i + 1], d[i + 2]) * 255 : d[i + 3];
-      if (a > 8) {
+      if (a > 16) {
         if (x < x0) x0 = x;
         if (x > x1) x1 = x;
         if (y < y0) y0 = y;
@@ -239,6 +249,15 @@ function fitToTexture(source: CanvasImageSource, sw: number, sh: number) {
   const bw = x1 - x0 + 1;
   const bh = y1 - y0 + 1;
   const s = (TEX * BOX) / Math.max(bw, bh);
+
+  const bounds: LogoBounds = {
+    cxFrac: (x0 + bw / 2 - dx0) / (sw * s0),
+    cyFrac: (y0 + bh / 2 - dy0) / (sh * s0),
+    bwFrac: bw / (sw * s0),
+    bhFrac: bh / (sh * s0),
+    sw,
+    sh,
+  };
 
   const out = document.createElement("canvas");
   out.width = out.height = TEX;
@@ -252,15 +271,21 @@ function fitToTexture(source: CanvasImageSource, sw: number, sh: number) {
     sw * s0 * s,
     sh * s0 * s
   );
-  if (opaque) {
-    const im = oc.getImageData(0, 0, TEX, TEX);
-    const e = im.data;
-    for (let i = 0; i < e.length; i += 4) {
+  const im = oc.getImageData(0, 0, TEX, TEX);
+  const e = im.data;
+  for (let i = 0; i < e.length; i += 4) {
+    if (opaque) {
       e[i + 3] = Math.round(e[i + 3] * keyAlpha(e[i], e[i + 1], e[i + 2]));
     }
-    oc.putImageData(im, 0, 0);
+    if (e[i + 3] <= 12) {
+      e[i] = 0;
+      e[i + 1] = 0;
+      e[i + 2] = 0;
+      e[i + 3] = 0;
+    }
   }
-  return out;
+  oc.putImageData(im, 0, 0);
+  return { canvas: out, bounds };
 }
 
 function buildSdf(canvas: HTMLCanvasElement) {
@@ -273,10 +298,10 @@ function buildSdf(canvas: HTMLCanvasElement) {
   const inner = new Float64Array(n);
   for (let i = 0; i < n; i++) {
     const a = alpha[i * 4 + 3] / 255;
-    if (a >= 1) {
+    if (a >= 0.96) {
       outer[i] = 0;
       inner[i] = INF;
-    } else if (a <= 0) {
+    } else if (a <= 0.02) {
       outer[i] = INF;
       inner[i] = 0;
     } else {
@@ -339,8 +364,8 @@ function loadLogo(logo: string) {
   let job = logoCache.get(logo);
   if (!job) {
     job = loadImage(logoUrl(logo)).then((img) => {
-      const canvas = fitToTexture(img, img.naturalWidth || TEX, img.naturalHeight || TEX);
-      return { canvas, sdf: buildSdf(canvas) };
+      const { canvas, bounds } = fitToTexture(img, img.naturalWidth || TEX, img.naturalHeight || TEX);
+      return { canvas, sdf: buildSdf(canvas), bounds };
     });
     logoCache.set(logo, job);
     job.catch(() => logoCache.delete(logo));
@@ -435,11 +460,10 @@ vec4 logoAt(vec2 q, float blur, float aa) {
   if (uUseColor > 0.5) {
     float lod = log2(max(1.0, w * k * uTexSize));
     vec4 c0 = textureLod(uCol, uv, lod);
-    vec4 c1 = textureLod(uCol, uv, lod + 3.0);
-    vec4 c2 = textureLod(uCol, uv, 7.0);
-    c = c2.rgb / max(c2.a, 1e-4);
-    c = mix(c, c1.rgb / max(c1.a, 1e-4), smoothstep(0.0, 0.06, c1.a));
-    c = mix(c, c0.rgb / max(c0.a, 1e-4), smoothstep(0.02, 0.3, c0.a));
+    vec4 c1 = textureLod(uCol, uv, min(lod + 2.0, 4.0));
+    vec3 col1 = c1.rgb / max(c1.a, 1e-4);
+    vec3 col0 = c0.rgb / max(c0.a, 1e-4);
+    c = mix(col1, col0, smoothstep(0.08, 0.45, c0.a));
   }
   return vec4(c, a);
 }
@@ -812,6 +836,19 @@ function timeToReach(level: number, response: number, damping: number) {
   return t;
 }
 
+function settledViewScale(P: Settings) {
+  const T = endOf(P);
+  const tx = P.present;
+  const zoomIn = 0.25 * spring(T, 0.7, 1) + 0.75 * smoother(0, P.glide, T);
+  const settle = spring(T - 0.5, 2.4, 1);
+  const exit = spring(T - tx, 0.95, 1);
+  return (
+    (1 + (P.startZoom - 1) * (1 - zoomIn)) *
+    (1 - 0.045 * settle) *
+    mix(1, P.finalScale, exit)
+  );
+}
+
 function frameAt(T: number, P: Settings, outro = 0) {
   const tx = P.present;
   const keep = P.keepPlate ? 1 : 0;
@@ -953,6 +990,9 @@ export function GlassIconReveal({
   const engineRef = React.useRef<ReturnType<typeof startEngine> | null>(null);
   const [fallback, setFallback] = React.useState(false);
   const [settled, setSettled] = React.useState(false);
+  const [canvasHidden, setCanvasHidden] = React.useState(false);
+  const [logoBounds, setLogoBounds] = React.useState<LogoBounds | null>(null);
+  const [wrapSize, setWrapSize] = React.useState<{ w: number; h: number }>({ w: 0, h: 0 });
   const [reducedMotion, setReducedMotion] = React.useState(() =>
     typeof window !== "undefined" ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false
   );
@@ -1006,9 +1046,25 @@ export function GlassIconReveal({
   live.current = { settings, loop, speed, time, onSettle: () => setSettled(true) };
 
   React.useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    const measure = () => {
+      const rect = wrap.getBoundingClientRect();
+      setWrapSize((prev) =>
+        prev.w === rect.width && prev.h === rect.height ? prev : { w: rect.width, h: rect.height }
+      );
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, []);
+
+  React.useEffect(() => {
     if (reducedMotion) {
       setFallback(true);
       setSettled(true);
+      setCanvasHidden(true);
       return;
     }
 
@@ -1017,12 +1073,19 @@ export function GlassIconReveal({
     const engine = startEngine(
       wrap,
       live,
-      () => setFallback(true),
-      () => setSettled(false)
+      () => {
+        setFallback(true);
+        setCanvasHidden(true);
+      },
+      () => {
+        setSettled(false);
+        setCanvasHidden(false);
+      }
     );
     if (!engine) {
       setFallback(true);
       setSettled(true);
+      setCanvasHidden(true);
       return;
     }
     engineRef.current = engine;
@@ -1037,17 +1100,20 @@ export function GlassIconReveal({
   }, [settings, loop, speed, time]);
 
   React.useEffect(() => {
-    if (reducedMotion) return;
     let cancelled = false;
     loadLogo(logo).then(
       (data) => {
         if (cancelled) return;
-        engineRef.current?.setLogo(data);
+        setLogoBounds(data.bounds);
+        if (!reducedMotion) {
+          engineRef.current?.setLogo(data);
+        }
       },
       () => {
         if (!cancelled) {
           setFallback(true);
           setSettled(true);
+          setCanvasHidden(true);
         }
       }
     );
@@ -1056,7 +1122,43 @@ export function GlassIconReveal({
     };
   }, [logo, reducedMotion]);
 
-  const fallbackUrl = React.useMemo(() => (fallback ? logoUrl(logo) : ""), [fallback, logo]);
+  const showSettledStatic = Boolean(
+    settled && !loop && time === undefined && (fallback || logoBounds)
+  );
+
+  React.useEffect(() => {
+    if (!settled || loop || time !== undefined || fallback || !logoBounds) {
+      setCanvasHidden(false);
+      engineRef.current?.setCanvasVisible(true);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setCanvasHidden(true);
+      engineRef.current?.setCanvasVisible(false);
+    }, 200);
+    return () => window.clearTimeout(timer);
+  }, [settled, loop, time, fallback, logoBounds]);
+
+  const staticUrl = React.useMemo(() => logoUrl(logo), [logo]);
+  const staticBox = React.useMemo(() => {
+    if (!logoBounds || wrapSize.w <= 0 || wrapSize.h <= 0) return null;
+    const tile = Math.min(settings.tileSize, Math.min(wrapSize.w, wrapSize.h) / 1.18);
+    const viewEnd = settledViewScale(settings);
+    const targetMajorPx = settings.logoScale * viewEnd * tile;
+    const { cxFrac, cyFrac, bwFrac, bhFrac, sw, sh } = logoBounds;
+    const artW = sw * bwFrac;
+    const artH = sh * bhFrac;
+    const imgW = artW >= artH ? targetMajorPx / bwFrac : (targetMajorPx / bhFrac) * (sw / sh);
+    const imgH = imgW * (sh / sw);
+    const offX = (settings.logoOffset[0] * viewEnd * tile) / 2;
+    const offY = -(settings.logoOffset[1] * viewEnd * tile) / 2;
+    return {
+      width: imgW,
+      height: imgH,
+      left: wrapSize.w / 2 + offX - cxFrac * imgW,
+      top: wrapSize.h / 2 + offY - cyFrac * imgH,
+    };
+  }, [logoBounds, wrapSize, settings]);
   const fallbackWidth = Math.round((settings.tileSize * settings.logoScale * settings.finalScale) / BOX);
 
   return (
@@ -1066,6 +1168,7 @@ export function GlassIconReveal({
       aria-label={reducedMotion ? label : `${label} (activate to replay liquid glass animation)`}
       data-settled={settled ? "true" : "false"}
       data-fallback={fallback ? "true" : "false"}
+      data-canvas-hidden={canvasHidden ? "true" : "false"}
       className={cn(
         "group relative isolate block cursor-pointer overflow-visible bg-transparent select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9DCE1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08090B] rounded-2xl",
         className
@@ -1074,41 +1177,70 @@ export function GlassIconReveal({
       onClick={(e) => {
         if (!reducedMotion) {
           setSettled(false);
+          setCanvasHidden(false);
           engineRef.current?.replay();
         }
         onClick?.(e);
       }}
       {...props}
     >
-      {fallback && fallbackUrl && (
-        <span className="pointer-events-none absolute inset-0 flex items-center justify-center p-2">
+      {staticUrl && (fallback || logoBounds) && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-0",
+            showSettledStatic || fallback
+              ? "opacity-100 transition-opacity duration-200 ease-out"
+              : "opacity-0"
+          )}
+        >
           {settings.originalColors ? (
-            <img
-              src={fallbackUrl}
-              alt=""
-              aria-hidden="true"
-              className="object-contain max-w-[94%] max-h-[90%] select-none"
-              style={{ width: fallbackWidth }}
-              draggable={false}
-            />
+            staticBox ? (
+              <img
+                src={staticUrl}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute max-w-none select-none block"
+                style={{
+                  left: `${staticBox.left}px`,
+                  top: `${staticBox.top}px`,
+                  width: `${staticBox.width}px`,
+                  height: `${staticBox.height}px`,
+                }}
+                draggable={false}
+              />
+            ) : (
+              <span className="absolute inset-0 flex items-center justify-center p-2">
+                <img
+                  src={staticUrl}
+                  alt=""
+                  aria-hidden="true"
+                  className="object-contain max-w-[94%] max-h-[90%] select-none"
+                  style={{ width: fallbackWidth }}
+                  draggable={false}
+                />
+              </span>
+            )
           ) : (
-            <span
-              aria-hidden="true"
-              className="block max-w-[94%] max-h-[90%]"
-              style={{
-                width: fallbackWidth,
-                aspectRatio: "1280 / 840",
-                backgroundColor: settings.logoColor,
-                maskImage: `url("${fallbackUrl}")`,
-                WebkitMaskImage: `url("${fallbackUrl}")`,
-                maskSize: "contain",
-                WebkitMaskSize: "contain",
-                maskRepeat: "no-repeat",
-                WebkitMaskRepeat: "no-repeat",
-                maskPosition: "center",
-                WebkitMaskPosition: "center",
-              }}
-            />
+            <span className="absolute inset-0 flex items-center justify-center p-2">
+              <span
+                aria-hidden="true"
+                className="block max-w-[94%] max-h-[90%]"
+                style={{
+                  width: fallbackWidth,
+                  aspectRatio: "1024 / 864",
+                  backgroundColor: settings.logoColor,
+                  maskImage: `url("${staticUrl}")`,
+                  WebkitMaskImage: `url("${staticUrl}")`,
+                  maskSize: "contain",
+                  WebkitMaskSize: "contain",
+                  maskRepeat: "no-repeat",
+                  WebkitMaskRepeat: "no-repeat",
+                  maskPosition: "center",
+                  WebkitMaskPosition: "center",
+                }}
+              />
+            </span>
           )}
         </span>
       )}
@@ -1312,6 +1444,7 @@ function startEngine(
       kick();
     },
     replay() {
+      canvas.style.opacity = "1";
       time = 0;
       playing = true;
       hasNotifiedSettle = false;
@@ -1320,6 +1453,9 @@ function startEngine(
       dirty = true;
       onReplayStart();
       kick();
+    },
+    setCanvasVisible(show: boolean) {
+      canvas.style.opacity = show ? "1" : "0";
     },
     invalidate() {
       dirty = true;
@@ -1341,7 +1477,7 @@ function startEngine(
 /* ------------------------------------------------------------------ *
  * AlgonimationGlassReveal
  * ------------------------------------------------------------------ */
-export const ALGONIMATION_GLASS_LOGO = "/algonimation-sculpture-logo-silver.png";
+export const ALGONIMATION_GLASS_LOGO = "/algonimation-logo.png";
 
 export type AlgonimationGlassRevealProps = Omit<GlassIconRevealProps, "logo">;
 

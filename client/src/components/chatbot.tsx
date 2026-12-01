@@ -300,15 +300,15 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:bottom-5 sm:right-5 z-50 flex flex-col w-auto sm:w-[min(410px,calc(100vw-2.5rem))] h-[min(82dvh,560px)] sm:h-[min(560px,calc(100dvh-5.5rem))] rounded-2xl border border-[rgba(217,220,225,0.20)] bg-[#08090B]/95 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.75)] overflow-hidden"
           >
-            {/* Header with static Algonimation SVG Logo */}
+            {/* Header with static Algonimation Logo */}
             <header className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 border-b border-[rgba(217,220,225,0.16)] bg-[#101114]">
               <div className="flex items-center gap-3 min-w-0">
                 <img
-                  src="/algonimation-logo.svg"
+                  src="/algonimation-logo.png"
                   alt="Algonimation"
-                  width={431}
-                  height={283}
-                  className="h-7 w-auto object-contain shrink-0"
+                  width={1024}
+                  height={864}
+                  className="h-9 w-auto object-contain shrink-0"
                   loading="eager"
                 />
                 <div className="min-w-0">

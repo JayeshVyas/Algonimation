@@ -1108,7 +1108,7 @@ export interface SculptureHeroProps {
   style?: React.CSSProperties
 }
 
-const DEFAULT_LOGO_ASSET = "/algonimation-sculpture-logo.png"
+const DEFAULT_LOGO_ASSET = "/algonimation-logo.png"
 
 const DEFAULTS = {
   src: DEFAULT_LOGO_ASSET,
@@ -1391,7 +1391,7 @@ export default function SculptureHero(props: SculptureHeroProps) {
   const contentRef = React.useRef<HTMLDivElement>(null)
   const backdropRef = React.useRef<HTMLDivElement>(null)
   const engineRef = React.useRef<LiquidEngine | null>(null)
-  const aspectRef = React.useRef(1280 / 840)
+  const aspectRef = React.useRef(1024 / 864)
   const [isTouch, setIsTouch] = React.useState(false)
   const [reducedMotion, setReducedMotion] = React.useState(() =>
     typeof window !== "undefined" ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false

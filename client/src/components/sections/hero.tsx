@@ -3,7 +3,7 @@ import { scrollToSection } from "@/lib/smooth-scroll";
 import { GlowButton } from "@/components/ui/glow-button";
 import SculptureHero from "@/components/ui/liquid-sculpture-hero";
 
-const ALGONIMATION_SCULPTURE_LOGO = "/algonimation-sculpture-logo-silver.png";
+const ALGONIMATION_SCULPTURE_LOGO = "/algonimation-logo.png";
 
 export default function Hero() {
   return (
