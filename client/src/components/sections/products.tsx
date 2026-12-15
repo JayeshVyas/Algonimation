@@ -146,7 +146,7 @@ export default function Products() {
                   </ul>
 
                   <GlowButton
-                    trigger="hover"
+                    trigger="always"
                     onClick={() => scrollToSection("contact")}
                     className="font-semibold"
                   >

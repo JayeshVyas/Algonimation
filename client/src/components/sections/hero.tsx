@@ -75,7 +75,7 @@ export default function Hero() {
             Explore Services
           </GlowButton>
           <GlowButton
-            trigger="hover"
+            trigger="always"
             onClick={() => scrollToSection("contact")}
             className="w-full sm:w-auto font-semibold"
           >

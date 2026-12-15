@@ -256,7 +256,7 @@ export default function Contact() {
                 <div>
                   <GlowButtonLink
                     href="tel:7976204815"
-                    trigger="hover"
+                    trigger="always"
                     className="font-semibold"
                   >
                     <Phone size={20} />

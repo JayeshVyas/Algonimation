@@ -170,7 +170,7 @@ export default function Services() {
         const Icon = svc.icon;
         return {
           id: svc.id,
-          badge: `Service ${svc.badge}`,
+          badge: svc.shortTitle,
           title: svc.title,
           description: svc.description,
           icon: <Icon size={20} strokeWidth={1.9} />,
@@ -238,7 +238,7 @@ export default function Services() {
                   <selectedService.icon size={30} />
                 </div>
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#D9DCE1] mt-5">
-                  Service {selectedService.badge}
+                  {selectedService.shortTitle}
                 </span>
                 <DialogTitle className="text-xl font-bold text-[#F5F5F7] text-center mt-2 leading-snug">
                   {selectedService.title}

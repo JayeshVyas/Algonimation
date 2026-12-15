@@ -124,7 +124,7 @@ export default function FAQ() {
             </p>
           </div>
           <GlowButton
-            trigger="hover"
+            trigger="always"
             onClick={() => scrollToSection("contact")}
             className="font-semibold shrink-0"
           >
