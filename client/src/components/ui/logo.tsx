@@ -1,26 +1,34 @@
-interface LogoProps {
+import * as React from "react";
+
+export interface LogoProps {
+  /** Kept for component API compatibility; renders the official Algonimation logo asset. */
+  variant?: "animated" | "static";
   className?: string;
-  showText?: boolean;
+  alt?: string;
 }
 
-export default function Logo({ className = "", showText = true }: LogoProps) {
+export default function Logo({
+  variant = "static",
+  className = "",
+  alt = "Algonimation",
+}: LogoProps) {
+  const defaultSize =
+    variant === "animated"
+      ? "h-[54px] sm:h-[62px] lg:h-[68px] aspect-[1024/864]"
+      : "w-[136px] sm:w-[152px] aspect-[1024/864]";
+
   return (
-    <div className={`flex items-center space-x-3 max-w-xs ${className}`}>
+    <span className={`inline-flex items-center shrink-0 select-none ${defaultSize} ${className}`}>
       <img
         src="/algonimation-logo.png"
-        alt="Algonimation Logo - Web Development, Mobile Apps & AI Solutions"
-        className="w-12 h-12 rounded-lg shadow-lg object-contain"
-        style={{ minWidth: 48, minHeight: 48 }}
-        width="48"
-        height="48"
+        alt={alt}
+        width={1024}
+        height={864}
+        className="w-full h-full object-contain block"
         loading="eager"
-        fetchPriority="high"
+        decoding="async"
+        draggable={false}
       />
-      {showText && (
-        <span className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent whitespace-nowrap">
-          Algonimation
-        </span>
-      )}
-    </div>
+    </span>
   );
 }
