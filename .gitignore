@@ -10,8 +10,6 @@ vite.config.ts.*
 .env.local
 .env.*.local
 
-# Compiled Netlify functions
+# Compiled Netlify functions (TypeScript sources only)
 netlify/functions/*.js
-netlify/functions/*.mjs
 netlify/functions/*.js.map
-netlify/functions/*.mjs.map
