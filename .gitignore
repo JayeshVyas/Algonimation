@@ -12,4 +12,6 @@ vite.config.ts.*
 
 # Compiled Netlify functions
 netlify/functions/*.js
+netlify/functions/*.mjs
 netlify/functions/*.js.map
+netlify/functions/*.mjs.map
