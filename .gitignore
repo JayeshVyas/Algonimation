@@ -9,3 +9,7 @@ vite.config.ts.*
 .env
 .env.local
 .env.*.local
+
+# Compiled Netlify functions
+netlify/functions/*.js
+netlify/functions/*.js.map
