@@ -141,7 +141,7 @@ function loadMessages(): AssistantMessage[] {
 
 export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [hasAutoOpened, setHasAutoOpened] = useState(false);
+  const [showNotification, setShowNotification] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [messages, setMessages] = useState<AssistantMessage[]>(loadMessages);
   const [status, setStatus] = useState<ChatStatus>("idle");
@@ -153,6 +153,7 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
   );
 
   const replyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const notificationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
@@ -164,12 +165,23 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
   }, []);
 
   useEffect(() => {
-    if (autoOpen && !hasAutoOpened) {
-      setIsOpen(true);
-      setIsMinimized(false);
-      setHasAutoOpened(true);
+    // Show notification after 30 seconds instead of auto-opening
+    if (!isOpen && !showNotification) {
+      notificationTimerRef.current = setTimeout(() => {
+        setShowNotification(true);
+        // Play notification sound
+        try {
+          const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSlzxfPTgjMGHm7A7+OZURE');
+          audio.volume = 0.3;
+          audio.play().catch(() => {});
+        } catch {}
+      }, 30000); // 30 seconds
     }
-  }, [autoOpen, hasAutoOpened]);
+    
+    return () => {
+      if (notificationTimerRef.current) clearTimeout(notificationTimerRef.current);
+    };
+  }, [isOpen, showNotification]);
 
   useEffect(() => {
     try {
@@ -188,6 +200,7 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
   const openChat = () => {
     setIsOpen(true);
     setIsMinimized(false);
+    setShowNotification(false); // Hide notification when opening
   };
 
   const minimizeChat = () => {
@@ -275,10 +288,25 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
         >
           <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-[linear-gradient(135deg,#F5F5F7_0%,#D9DCE1_35%,#B4B7BE_65%,#71747C_100%)]">
             <MessageCircle className="h-3.5 w-3.5 text-[#08090B]" />
+            {showNotification && (
+              <span className="absolute -top-1 -right-1 flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+              </span>
+            )}
           </span>
           <span className="hidden sm:inline whitespace-nowrap">
             {isMinimized || hasConversation ? "Continue chat" : "Chat with us"}
           </span>
+          {showNotification && (
+            <motion.span 
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-semibold"
+            >
+              1
+            </motion.span>
+          )}
         </motion.button>
       )}
 

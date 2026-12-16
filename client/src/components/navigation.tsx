@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "@/components/ui/logo";
-import { GlowButton } from "@/components/ui/glow-button";
+import { GlowButton, GlowButtonLink } from "@/components/ui/glow-button";
 import { scrollToSection } from "@/lib/smooth-scroll";
 import { useLocation, useRoute } from "wouter";
 
@@ -64,13 +64,21 @@ export default function Navigation() {
               </button>
             ))}
             <GlowButton
-              trigger="hover"
+              trigger="always"
               onClick={() => handleNavClick("/contact", "contact")}
               className="font-medium"
               style={{ fontSize: "0.875rem" }}
             >
               Contact
             </GlowButton>
+            <GlowButtonLink
+              href="tel:+917976204815"
+              trigger="always"
+              className="font-medium"
+              style={{ fontSize: "0.875rem" }}
+            >
+              Call Now
+            </GlowButtonLink>
           </div>
 
           {/* Mobile Menu Button */}
@@ -100,13 +108,21 @@ export default function Navigation() {
               </button>
             ))}
             <GlowButton
-              trigger="hover"
+              trigger="always"
               onClick={() => handleNavClick("/contact", "contact")}
               className="w-full font-medium"
               style={{ fontSize: "0.9375rem" }}
             >
               Contact
             </GlowButton>
+            <GlowButtonLink
+              href="tel:+917976204815"
+              trigger="always"
+              className="w-full font-medium"
+              style={{ fontSize: "0.9375rem" }}
+            >
+              Call Now
+            </GlowButtonLink>
           </div>
         </div>
       )}
