@@ -53,7 +53,10 @@ function loadMessages(): AssistantMessage[] {
 }
 
 async function fetchGeminiReply(message: string, history: AssistantMessage[]): Promise<string> {
-  const response = await fetch("/api/chat", {
+  // Use Netlify Functions endpoint in production, Express API in development
+  const endpoint = import.meta.env.DEV ? "/api/chat" : "/.netlify/functions/chat";
+  
+  const response = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

@@ -173,14 +173,26 @@ function FormattedResponseText({
   );
 }
 
-const ChatInput = memo(({ onSend, disabled }: { onSend: (v: string) => void; disabled: boolean }) => {
+const ChatInput = memo(({ onSend, disabled, autoFocus }: { onSend: (v: string) => void; disabled: boolean; autoFocus?: boolean }) => {
   const [input, setInput] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Auto-focus when component mounts or when disabled changes from true to false
+  useEffect(() => {
+    if (autoFocus && !disabled) {
+      inputRef.current?.focus();
+    }
+  }, [autoFocus, disabled]);
 
   const handleSend = () => {
     const trimmed = input.trim();
     if (!trimmed || disabled) return;
     onSend(trimmed);
     setInput("");
+    // Re-focus the input after sending
+    setTimeout(() => {
+      inputRef.current?.focus();
+    }, 0);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -193,6 +205,7 @@ const ChatInput = memo(({ onSend, disabled }: { onSend: (v: string) => void; dis
   return (
     <InputGroup className="flex w-full items-center justify-between gap-2 rounded-xl border border-[rgba(217,220,225,0.18)] bg-[#1C1D21] px-3.5 py-2.5 h-auto shadow-sm focus-within:border-[#D9DCE1]/65">
       <InputGroupInput
+        ref={inputRef}
         value={input}
         onChange={(e) => setInput(e.target.value)}
         onKeyDown={handleKeyDown}
@@ -348,7 +361,7 @@ export function AssistantChat({
         </div>
 
         <div className="shrink-0 p-3 pt-2 border-t border-[rgba(217,220,225,0.16)] bg-[#101114]">
-          <ChatInput onSend={onSend} disabled={status === "thinking"} />
+          <ChatInput onSend={onSend} disabled={status === "thinking"} autoFocus={true} />
         </div>
       </div>
     </div>
