@@ -3,11 +3,15 @@ import {
   ArrowRight,
   BarChart3,
   Bot,
+  Brain,
+  Briefcase,
   Check,
   FileText,
   LayoutDashboard,
   MessageCircle,
+  Stethoscope,
   TrendingUp,
+  Users,
 } from "lucide-react";
 import { GlowButton } from "@/components/ui/glow-button";
 import { scrollToSection } from "@/lib/smooth-scroll";
@@ -18,7 +22,7 @@ const products = [
     badge: "Analytics Engine",
     title: "AI Analytics Suite",
     description:
-      "Comprehensive analytics platform powered by AI to provide actionable insights from your business data.",
+      "Comprehensive analytics platform powered by AI to provide actionable insights from your business data in real time.",
     features: ["Real-time data processing", "Predictive analytics", "Custom dashboards"],
     gradient: "from-[#F5F5F7] via-[#D9DCE1] to-[#71747C]",
     accentBorder: "group-hover:border-[#D9DCE1]/45",
@@ -28,8 +32,28 @@ const products = [
     badge: "Conversational AI",
     title: "Smart ChatBot Platform",
     description:
-      "AI-powered chatbot solution with natural language processing for enhanced customer interactions.",
+      "AI-powered chatbot solution with natural language processing for enhanced 24/7 customer interactions across any channel.",
     features: ["24/7 customer support", "Multi-language support", "Easy integration"],
+    gradient: "from-[#D9DCE1] via-[#B4B7BE] to-[#71747C]",
+    accentBorder: "group-hover:border-[#F5F5F7]/45",
+  },
+  {
+    icon: Stethoscope,
+    badge: "AI Automation Tool",
+    title: "AI-Powered Industry Automation",
+    description:
+      "Intelligent automation tools built for doctors, clinics, legal firms, educators, and other professionals — streamlining workflows, appointments, records, and reporting with AI precision.",
+    features: ["Smart appointment scheduling", "Automated report generation", "AI-assisted documentation"],
+    gradient: "from-[#F5F5F7] via-[#D9DCE1] to-[#71747C]",
+    accentBorder: "group-hover:border-[#D9DCE1]/45",
+  },
+  {
+    icon: Users,
+    badge: "HRMS & Custom Software",
+    title: "AI-Powered HRMS & Custom Solutions",
+    description:
+      "End-to-end AI-driven Human Resource Management System for companies of all sizes, plus fully custom software designed around your unique business processes.",
+    features: ["Automated payroll & compliance", "Smart recruitment pipeline", "Custom software design"],
     gradient: "from-[#D9DCE1] via-[#B4B7BE] to-[#71747C]",
     accentBorder: "group-hover:border-[#F5F5F7]/45",
   },
@@ -47,6 +71,18 @@ const showcaseModules = [
     subtitle: "AI Assistant",
     icon: Bot,
     badgeColor: "text-[#D9DCE1] border-[rgba(217,220,225,0.20)] bg-[#1C1D21]",
+  },
+  {
+    title: "AI Automation",
+    subtitle: "Industry-specific AI",
+    icon: Brain,
+    badgeColor: "text-[#D9DCE1] border-[rgba(217,220,225,0.20)] bg-[#1C1D21]",
+  },
+  {
+    title: "HRMS",
+    subtitle: "Smart HR management",
+    icon: Briefcase,
+    badgeColor: "text-[#B4B7BE] border-[rgba(217,220,225,0.18)] bg-[#1C1D21]",
   },
   {
     title: "Dashboard",
@@ -85,13 +121,13 @@ export default function Products() {
             </span>
           </h2>
           <p className="text-lg sm:text-xl text-[#B4B7BE] max-w-3xl mx-auto">
-            Innovative AI-powered products designed to transform your business operations
+            AI-powered products built to automate workflows, reduce overhead, and unlock new growth for every industry
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Product Showcase Cards */}
-          <div className="lg:col-span-7 space-y-6 flex flex-col justify-between">
+          <div className="lg:col-span-7 space-y-6">
             {products.map((product, index) => {
               const Icon = product.icon;
               return (
@@ -100,8 +136,8 @@ export default function Products() {
                   className={`group relative overflow-hidden rounded-2xl border border-[rgba(217,220,225,0.20)] bg-[#101114]/92 p-7 sm:p-8 backdrop-blur-md shadow-[0_20px_60px_rgba(0,0,0,0.55)] transition-all duration-300 ${product.accentBorder}`}
                   initial={reducedMotion ? false : { opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: reducedMotion ? 0 : index * 0.12 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.6, delay: reducedMotion ? 0 : index * 0.1 }}
+                  viewport={{ once: true, amount: 0.1 }}
                   whileHover={reducedMotion ? undefined : { y: -3 }}
                 >
                   {/* Subtle top hairline glint */}
@@ -122,7 +158,7 @@ export default function Products() {
                         <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B4B7BE] block mb-0.5">
                           {product.badge}
                         </span>
-                        <h3 className="text-2xl font-bold text-[#F5F5F7] tracking-tight">
+                        <h3 className="text-xl sm:text-2xl font-bold text-[#F5F5F7] tracking-tight">
                           {product.title}
                         </h3>
                       </div>
@@ -160,13 +196,13 @@ export default function Products() {
 
           {/* Right Column: Architectural Product Ecosystem Showcase */}
           <motion.div
-            className="lg:col-span-5 relative flex flex-col"
+            className="lg:col-span-5 relative flex flex-col lg:sticky lg:top-24"
             initial={reducedMotion ? false : { opacity: 0, x: 28 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
             viewport={{ once: true, amount: 0.2 }}
           >
-            <div className="relative flex-1 flex flex-col justify-between overflow-hidden rounded-3xl border border-[rgba(217,220,225,0.20)] bg-[#101114]/90 p-6 sm:p-8 backdrop-blur-md shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
+            <div className="relative flex flex-col overflow-hidden rounded-3xl border border-[rgba(217,220,225,0.20)] bg-[#101114]/90 p-6 sm:p-8 backdrop-blur-md shadow-[0_24px_70px_rgba(0,0,0,0.6)]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(217,220,225,0.14)_0%,transparent_70%)] blur-3xl"
@@ -187,7 +223,7 @@ export default function Products() {
                       Algonimation Platform
                     </div>
                     <div className="text-xs text-[#B4B7BE] truncate">
-                      Unified AI &amp; analytics workflow
+                      Unified AI &amp; automation ecosystem
                     </div>
                   </div>
                 </div>
@@ -196,28 +232,28 @@ export default function Products() {
                 </span>
               </div>
 
-              <div className="relative z-10 grid sm:grid-cols-2 gap-4 my-auto">
+              <div className="relative z-10 grid grid-cols-2 gap-4 my-auto">
                 {showcaseModules.map((item, index) => {
                   const Icon = item.icon;
                   return (
                     <motion.div
                       key={item.title}
-                      className="rounded-2xl border border-[rgba(217,220,225,0.16)] bg-[#1C1D21]/90 p-5 transition-colors duration-200 hover:border-[#D9DCE1]/45"
+                      className="rounded-2xl border border-[rgba(217,220,225,0.16)] bg-[#1C1D21]/90 p-4 transition-colors duration-200 hover:border-[#D9DCE1]/45"
                       initial={reducedMotion ? false : { opacity: 0, scale: 0.94 }}
                       whileInView={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.45, delay: reducedMotion ? 0 : index * 0.08 }}
+                      transition={{ duration: 0.45, delay: reducedMotion ? 0 : index * 0.07 }}
                       viewport={{ once: true, amount: 0.2 }}
                       whileHover={reducedMotion ? undefined : { y: -3 }}
                     >
                       <div
-                        className={`w-10 h-10 rounded-xl border ${item.badgeColor} mb-4 flex items-center justify-center`}
+                        className={`w-10 h-10 rounded-xl border ${item.badgeColor} mb-3 flex items-center justify-center`}
                         aria-hidden="true"
                       >
                         <Icon className="w-5 h-5" />
                       </div>
-                      <div className="space-y-1">
-                        <div className="font-semibold text-[#F5F5F7]">{item.title}</div>
-                        <div className="text-xs sm:text-sm text-[#B4B7BE]">{item.subtitle}</div>
+                      <div className="space-y-0.5">
+                        <div className="font-semibold text-[#F5F5F7] text-sm">{item.title}</div>
+                        <div className="text-xs text-[#B4B7BE]">{item.subtitle}</div>
                       </div>
                     </motion.div>
                   );
@@ -225,8 +261,8 @@ export default function Products() {
               </div>
 
               <div className="relative z-10 mt-6 pt-5 border-t border-[rgba(217,220,225,0.16)] flex items-center justify-between text-xs text-[#B4B7BE]">
-                <span>Built for business operations</span>
-                <span className="text-[#F5F5F7] font-medium">2 Core Suites</span>
+                <span>Built for every industry</span>
+                <span className="text-[#F5F5F7] font-medium">4 Core Suites</span>
               </div>
             </div>
           </motion.div>

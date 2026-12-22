@@ -27,7 +27,7 @@ export default function Hero() {
       eyebrow="Technology & AI Engineering"
       headline={"Innovation in\nTechnology"}
       headlineAccent="Technology"
-      body="We create cutting-edge products and provide world-class services in web development, app development, AI & machine learning, SaaS solutions, and digital marketing."
+      body="We build AI-powered products and deliver world-class engineering services — from intelligent automation and machine learning to web, mobile, and SaaS solutions that give your business a real competitive edge."
       hint="Move across the logo"
       hintTouch="Touch the logo"
       sculptureScale={1}
