@@ -99,14 +99,14 @@ const SERVICES: readonly ServiceItem[] = [
     shortTitle: "PLM Customisation",
     tagline: "Optimise every stage of your product lifecycle.",
     description:
-      "We customise and implement Product Lifecycle Management solutions that streamline engineering workflows, reduce time-to-market, and integrate seamlessly with your existing enterprise systems.",
+      "We customise and implement Product Lifecycle Management solutions specifically for apparel and manufacturing units. Our PLM expertise streamlines engineering workflows, reduces time-to-market, and integrates seamlessly with your existing enterprise systems.",
     features: [
+      "Specialized for Apparel & Manufacturing",
       "Custom PLM Workflows",
       "PLM Integrations (ERP, CAD, MES)",
       "PLM Setup & Configuration",
       "Data Migration",
       "Training & Support",
-      "PLM Consulting",
     ],
     theme: "violet",
   },

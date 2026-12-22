@@ -32,9 +32,9 @@ export default function ServiceDetailPage() {
         image: "/services/ai-solutions-og.png"
       },
       "plm-customization": {
-        title: "PLM Customization | Algonimation",
-        description: "Product Lifecycle Management customization services to optimize your business processes and improve efficiency.",
-        keywords: "PLM customization, product lifecycle management, business process optimization, PLM consulting",
+        title: "PLM Customization for Apparel & Manufacturing | Algonimation",
+        description: "Product Lifecycle Management customization services specialized for apparel and manufacturing units. Optimize workflows, integrate ERP/CAD/MES systems, and streamline production processes.",
+        keywords: "PLM customization, apparel PLM, manufacturing PLM, product lifecycle management, ERP integration, CAD integration, MES integration, apparel manufacturing, PLM consulting",
         image: "/services/plm-customization-og.png"
       },
       "kpo-bpo-services": {

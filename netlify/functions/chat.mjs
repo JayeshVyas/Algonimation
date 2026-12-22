@@ -33,6 +33,7 @@ OUR SERVICES (4 core practice areas):
    - Security and compliance
 
 4. PLM CUSTOMISATION
+   - Specialized for apparel and manufacturing units
    - Custom PLM workflows
    - PLM integrations (ERP, CAD, MES)
    - PLM setup and configuration

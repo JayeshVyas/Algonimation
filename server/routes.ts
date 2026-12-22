@@ -31,7 +31,7 @@ OUR SERVICES:
 1. SOFTWARE DEVELOPMENT - Product development, web apps, internal tools, APIs, QA & testing
 2. AI INTEGRATION - RAG systems, AI Agents, ML Pipelines, AI Chatbots, voice assistants, LLM fine-tuning
 3. INFRASTRUCTURE & DEVOPS - Cloud (AWS/GCP/Azure), Kubernetes, CI/CD, IaC, monitoring, security
-4. PLM CUSTOMISATION - Custom workflows, integrations (ERP/CAD/MES), setup, data migration, consulting
+4. PLM CUSTOMISATION - Specialized for apparel and manufacturing units. Custom workflows, integrations (ERP/CAD/MES), setup, data migration, consulting, and end-to-end PLM solutions
 
 OUR PRODUCTS:
 1. AI Analytics Suite - real-time analytics and predictive insights
