@@ -9,6 +9,78 @@ import { Resend } from "resend";
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Chat endpoint (Gemini AI)
+  app.post("/api/chat", async (req, res) => {
+    if (!process.env.GEMINI_API_KEY) {
+      return res.status(500).json({ reply: "AI service not configured. Please contact us at contact@algonimation.com or call +91 79762 04815." });
+    }
+    try {
+      const { message, history = [] } = req.body;
+      if (!message?.trim()) {
+        return res.status(400).json({ error: "Message is required." });
+      }
+
+      const SYSTEM_PROMPT = `You are the official AI assistant for Algonimation, a technology company headquartered in Udaipur, Rajasthan, India.
+
+ABOUT ALGONIMATION:
+- Full-stack AI engineering company with 5+ years of experience and 50+ projects delivered
+- Headquartered at Aashirwad Nagar, G-Block, Udaipur, Rajasthan 313001, India
+- Email: contact@algonimation.com | Phone: +91 79762 04815 | 24/7 support available
+
+OUR SERVICES:
+1. SOFTWARE DEVELOPMENT - Product development, web apps, internal tools, APIs, QA & testing
+2. AI INTEGRATION - RAG systems, AI Agents, ML Pipelines, AI Chatbots, voice assistants, LLM fine-tuning
+3. INFRASTRUCTURE & DEVOPS - Cloud (AWS/GCP/Azure), Kubernetes, CI/CD, IaC, monitoring, security
+4. PLM CUSTOMISATION - Custom workflows, integrations (ERP/CAD/MES), setup, data migration, consulting
+
+OUR PRODUCTS:
+1. AI Analytics Suite - real-time analytics and predictive insights
+2. Smart ChatBot Platform - NLP-powered customer interaction
+3. AI-Powered Industry Automation - for doctors, clinics, legal firms, educators
+4. AI-Powered HRMS & Custom Solutions - HR management and custom software
+
+YOUR RULES:
+1. ONLY answer questions about Algonimation, its services, products, process, or directly related technology topics.
+2. If someone asks something completely unrelated, politely say you can only help with Algonimation-related queries.
+3. If unsure or cannot fully answer, end with: "For more details, reach us at contact@algonimation.com or call +91 79762 04815 — we respond within 24 hours."
+4. Be warm, professional, concise. 2-4 sentences is ideal.
+5. Never make up services or prices not listed above. Pricing is project-based — direct to contact form.
+6. Respond in the same language the user writes in.`;
+
+      const contents = [
+        ...history.map((msg: any) => ({
+          role: msg.isBot ? "model" : "user",
+          parts: [{ text: msg.text }],
+        })),
+        { role: "user", parts: [{ text: message }] },
+      ];
+
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+            contents,
+            generationConfig: { temperature: 0.7, maxOutputTokens: 300, topP: 0.9 },
+          }),
+        }
+      );
+
+      if (!response.ok) throw new Error("Gemini API failed");
+
+      const data = await response.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+        "I'm having trouble right now. Please contact us at contact@algonimation.com or call +91 79762 04815.";
+
+      res.json({ reply });
+    } catch (error) {
+      console.error("Chat error:", error);
+      res.json({ reply: "I'm having a technical issue right now. Please reach out at contact@algonimation.com or call +91 79762 04815 — we're happy to help!" });
+    }
+  });
+
   // Contact form submission endpoint
   app.post("/api/contact", async (req, res) => {
     try {

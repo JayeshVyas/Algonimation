@@ -1,14 +1,9 @@
 import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  Globe,
-  Smartphone,
-  Layers,
+  Code2,
   BrainCircuit,
-  AudioLines,
-  TrendingUp,
-  Network,
-  GitBranch,
+  Server,
   Workflow,
   Check,
   ArrowRight,
@@ -32,6 +27,7 @@ interface ServiceItem {
   icon: LucideIcon;
   title: string;
   shortTitle: string;
+  tagline: string;
   description: string;
   features: readonly string[];
   theme: ThemeType;
@@ -39,108 +35,80 @@ interface ServiceItem {
 
 const SERVICES: readonly ServiceItem[] = [
   {
-    id: "web-development",
+    id: "software-development",
     badge: "01",
-    icon: Globe,
-    title: "Web Development & WordPress Development",
-    shortTitle: "Web & WordPress",
+    icon: Code2,
+    title: "Software Development",
+    shortTitle: "Software Development",
+    tagline: "From idea to production-ready product.",
     description:
-      "Modern, responsive websites and web applications built with cutting-edge technologies like React, Next.js, Node.js and WordPress.",
-    features: ["Responsive Design", "React & Next.js", "E-commerce Solutions"],
+      "We build robust, scalable software tailored to your business — whether it's a customer-facing product, an internal tool, or a full SaaS platform. Our engineering teams deliver clean architecture, fast iterations, and long-term maintainability.",
+    features: [
+      "Product Development",
+      "Web Apps & Portals",
+      "Internal Tools",
+      "Customisable Apps & Software",
+      "APIs & Integrations",
+      "QA & Testing",
+    ],
     theme: "cyan",
   },
   {
-    id: "app-development",
+    id: "ai-integration",
     badge: "02",
-    icon: Smartphone,
-    title: "App Development",
-    shortTitle: "App Development",
-    description:
-      "Native and cross-platform mobile applications for iOS and Android with seamless user experiences.",
-    features: ["iOS & Android", "React Native", "Flutter Development"],
-    theme: "blue",
-  },
-  {
-    id: "product-saas",
-    badge: "03",
-    icon: Layers,
-    title: "Product & SaaS Development",
-    shortTitle: "Product & SaaS",
-    description:
-      "End-to-end product and SaaS development from ideation to launch, building innovative cloud-based solutions tailored to your business needs.",
-    features: ["Product Strategy", "MVP Development", "Multi-tenant Architecture"],
-    theme: "violet",
-  },
-  {
-    id: "ai-ml-solutions",
-    badge: "04",
     icon: BrainCircuit,
-    title: "AI & Machine Learning Solutions",
-    shortTitle: "AI & Machine Learning",
+    title: "AI Integration",
+    shortTitle: "AI Integration",
+    tagline: "Embed intelligence directly into your workflows.",
     description:
-      "Comprehensive AI and Machine Learning solutions including quality engineering, automation, intelligent chatbots, and data-driven insights to transform your business operations.",
+      "We integrate cutting-edge AI capabilities into your existing systems or build AI-first products from scratch. From retrieval-augmented generation to autonomous agents, we make AI work for your real business problems.",
     features: [
-      "Machine Learning & AI Models",
-      "Quality Assurance & Testing",
-      "Natural Language Processing",
-      "AI-driven Automation",
+      "RAG Systems",
+      "AI Agents & Automation",
+      "ML Pipelines",
+      "AI Chatbots",
+      "Voice Assistants",
+      "LLM Fine-tuning & Evaluation",
     ],
     theme: "magenta",
   },
   {
-    id: "voice-chatbots",
-    badge: "05",
-    icon: AudioLines,
-    title: "Voice Assistant & Chatbot Development",
-    shortTitle: "Voice & Chatbots",
+    id: "infrastructure-devops",
+    badge: "03",
+    icon: Server,
+    title: "Infrastructure & DevOps",
+    shortTitle: "Infrastructure & DevOps",
+    tagline: "Ship faster, scale effortlessly, sleep soundly.",
     description:
-      "Custom voice assistants and chatbots for web, mobile, and smart devices, powered by AI.",
-    features: ["Natural Language Processing", "Multi-platform Integration", "Conversational UI"],
-    theme: "cyan",
-  },
-  {
-    id: "digital-marketing",
-    badge: "06",
-    icon: TrendingUp,
-    title: "Digital Marketing, SEO & Social Media",
-    shortTitle: "Digital Marketing",
-    description:
-      "Comprehensive digital marketing strategies, SEO optimization, and social media management to boost your online presence and engage your audience.",
-    features: ["SEO Audits", "Content Marketing", "Social Media Management"],
-    theme: "violet",
-  },
-  {
-    id: "it-consulting",
-    badge: "07",
-    icon: Network,
-    title: "IT Consulting & Process Optimization",
-    shortTitle: "IT Consulting",
-    description:
-      "Expert IT consulting and business process optimization to help you strategize, plan, and implement technology solutions for business growth and efficiency.",
-    features: ["Technology Strategy", "Process Optimization", "Digital Transformation"],
+      "We design and manage cloud infrastructure and DevOps pipelines that keep your systems reliable, secure, and cost-efficient. From container orchestration to full CI/CD automation, we handle the ops so your team can focus on building.",
+    features: [
+      "Cloud Architecture (AWS / GCP / Azure)",
+      "Kubernetes & Docker",
+      "CI/CD Pipelines",
+      "Infrastructure as Code",
+      "Monitoring & Alerting",
+      "Security & Compliance",
+    ],
     theme: "blue",
   },
   {
-    id: "devops-cicd",
-    badge: "08",
-    icon: GitBranch,
-    title: "DevOps & CI/CD Automation",
-    shortTitle: "DevOps & CI/CD",
-    description:
-      "Automate your software delivery pipeline with DevOps best practices and CI/CD tools.",
-    features: ["Continuous Integration", "Automated Testing", "Deployment Automation"],
-    theme: "cyan",
-  },
-  {
-    id: "plm-customizations",
-    badge: "09",
+    id: "plm-customisation",
+    badge: "04",
     icon: Workflow,
-    title: "PLM Customizations",
-    shortTitle: "PLM Customizations",
+    title: "PLM Customisation",
+    shortTitle: "PLM Customisation",
+    tagline: "Optimise every stage of your product lifecycle.",
     description:
-      "Product Lifecycle Management solutions customized to streamline your product development processes.",
-    features: ["Custom Workflows", "Integration Services", "Training & Support"],
-    theme: "magenta",
+      "We customise and implement Product Lifecycle Management solutions that streamline engineering workflows, reduce time-to-market, and integrate seamlessly with your existing enterprise systems.",
+    features: [
+      "Custom PLM Workflows",
+      "PLM Integrations (ERP, CAD, MES)",
+      "PLM Setup & Configuration",
+      "Data Migration",
+      "Training & Support",
+      "PLM Consulting",
+    ],
+    theme: "violet",
   },
 ] as const;
 
@@ -159,9 +127,7 @@ export default function Services() {
   }, [setLocation]);
 
   const handleDialogOpenChange = React.useCallback((open: boolean) => {
-    if (!open) {
-      setSelectedService(null);
-    }
+    if (!open) setSelectedService(null);
   }, []);
 
   const serviceCards = React.useMemo<CardData[]>(
@@ -172,7 +138,7 @@ export default function Services() {
           id: svc.id,
           badge: svc.shortTitle,
           title: svc.title,
-          description: svc.description,
+          description: svc.tagline,
           icon: <Icon size={20} strokeWidth={1.9} />,
           features: svc.features,
           theme: svc.theme,
@@ -191,7 +157,6 @@ export default function Services() {
       className="relative py-20 sm:py-24 scroll-mt-16"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header matched to Products, About, FAQ, and Contact */}
         <motion.div
           className="text-center mb-14 sm:mb-16"
           initial={reducedMotion ? false : { opacity: 0, y: 24 }}
@@ -212,14 +177,13 @@ export default function Services() {
             </span>
           </h2>
           <p className="text-lg sm:text-xl text-[#B4B7BE] max-w-3xl mx-auto">
-            We offer comprehensive technology solutions tailored to your business needs
+            Four focused practice areas — everything your business needs to build, automate, and scale.
           </p>
         </motion.div>
 
-        {/* Interactive 3D Card Matrix (3-col Desktop / 2-col Tablet / 1-col Mobile) */}
         <Card3DList
           cards={serviceCards}
-          columns={3}
+          columns={2}
           gap="lg"
           size="md"
           variant="premium"
@@ -228,7 +192,7 @@ export default function Services() {
         />
       </div>
 
-      {/* Preserved Service Detail Modal */}
+      {/* Service Detail Modal */}
       <Dialog open={!!selectedService} onOpenChange={handleDialogOpenChange}>
         {selectedService && (
           <DialogContent className="max-w-3xl p-0 sm:p-0 bg-[#101114] border border-[rgba(217,220,225,0.20)] text-[#F5F5F7] rounded-3xl shadow-[0_32px_90px_rgba(0,0,0,0.85)] overflow-hidden">
@@ -243,6 +207,7 @@ export default function Services() {
                 <DialogTitle className="text-xl font-bold text-[#F5F5F7] text-center mt-2 leading-snug">
                   {selectedService.title}
                 </DialogTitle>
+                <p className="text-xs text-[#71747C] text-center mt-2 italic">{selectedService.tagline}</p>
               </div>
 
               <div className="flex-1 p-7 sm:p-8 md:p-10 bg-[#101114]">
@@ -253,7 +218,7 @@ export default function Services() {
 
                   <div className="mb-6">
                     <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[#D9DCE1] mb-3">
-                      Key Features
+                      What's Included
                     </h4>
                     <ul className="grid sm:grid-cols-2 gap-2.5 text-sm text-[#F5F5F7]">
                       {selectedService.features.map((feature) => (
@@ -268,22 +233,10 @@ export default function Services() {
                     </ul>
                   </div>
 
-                  <div className="mb-5">
-                    <h4 className="text-base font-semibold text-[#F5F5F7] mb-1.5">
-                      Why Choose This Service?
-                    </h4>
-                    <p className="text-[#B4B7BE] text-sm leading-relaxed">
-                      We deliver tailored solutions with a focus on innovation, reliability, and business impact. Our
-                      team combines deep technical expertise with a consultative approach to ensure your project&apos;s
-                      success from start to finish.
-                    </p>
-                  </div>
-
                   <div className="mb-6">
-                    <h4 className="text-base font-semibold text-[#F5F5F7] mb-1.5">Get Started</h4>
+                    <h4 className="text-base font-semibold text-[#F5F5F7] mb-1.5">Why Algonimation?</h4>
                     <p className="text-[#B4B7BE] text-sm leading-relaxed">
-                      Contact us for a free consultation and discover how this service can transform your business.
-                      We&apos;re here to answer your questions and guide you every step of the way.
+                      We combine deep technical expertise with a consultative approach — meaning we don't just build what you ask for, we help you figure out what to build. Every engagement starts with understanding your goals, constraints, and timelines.
                     </p>
                   </div>
                 </DialogHeader>

@@ -8,110 +8,23 @@ import {
 } from "@/components/ui/assistant-tabs";
 
 const SUGGESTED_QUESTIONS = [
-  "What services do you offer?",
-  "Tell me about web development",
-  "Tell me about app development",
-  "What is PLM customization?",
-  "Tell me about AI solutions",
-  "Tell me about IT business consultation",
-  "Tell me about desktop application development",
-  "Tell me about game development",
-  "Tell me about business procedure development",
-  "What is the difference between KPO and BPO?",
-  "How much do your services cost?",
-  "How can I contact you?",
-  "What technologies do you use?",
+  "What services does Algonimation offer?",
+  "Tell me about AI integration services",
+  "What is PLM customisation?",
   "How long does a project take?",
+  "How do I get started?",
+  "What technologies do you use?",
+  "Tell me about your products",
+  "How can I contact you?",
 ] as const;
 
-const CHATBOT_RESPONSES = {
-  greetings: [
-    "Hello! I'm here to help you learn about Algonimation's services. How can I assist you today?",
-    "Hi there! Welcome to Algonimation. I can answer questions about our web development, app development, and AI solutions. What would you like to know?",
-    "Welcome! I'm the Algonimation assistant. Feel free to ask me about our services, pricing, or how we can help your business grow.",
-  ],
-  services: {
-    web: "We provide comprehensive web development services including modern React applications, responsive designs, e-commerce platforms, and custom web solutions. Our team specializes in creating fast, secure, and user-friendly websites.",
-    app: "Our app development services cover both iOS and Android platforms. We build native and cross-platform mobile applications with modern UI/UX design, seamless performance, and integration with backend systems.",
-    plm: "We offer PLM (Product Lifecycle Management) customizations to help businesses optimize their product development processes. Our solutions include custom workflows, integrations, and data management systems.",
-    ai: "Our AI solutions include chatbots, machine learning models, data analysis, automation systems, and AI-powered business intelligence tools. We help businesses leverage AI to improve efficiency and decision-making.",
-    kpo: "Our KPO (Knowledge Process Outsourcing) services include research and analytics, data processing, content creation, technical writing, and business intelligence support.",
-    bpo: "We provide BPO (Business Process Outsourcing) services including customer support, data entry, virtual assistance, accounting support, and administrative tasks.",
-    itConsult: "We offer IT business consultation to help you strategize, plan, and implement technology solutions for business growth and efficiency.",
-    desktopApp: "We develop custom desktop applications for Windows, macOS, and Linux, designed to streamline your business operations.",
-    gameDev: "We provide engaging and interactive game development for desktop and mobile platforms, from concept to launch.",
-    businessProc: "We design and implement efficient business procedures to optimize workflow and productivity.",
-  },
-  pricing:
-    "Our pricing is project-based and depends on your specific requirements. We offer competitive rates and can provide a detailed quote after understanding your needs. For pricing inquiries, you can reach out to us at contact@algonimation.com or use our contact form for a free consultation.",
-  contact:
-    "You can reach us through our contact form on this website, email us at contact@algonimation.com, or feel free to call us directly. We typically respond to inquiries within 24 hours and offer free initial consultations.",
-  company:
-    "Algonimation is a technology company specializing in innovative solutions for businesses. We combine expertise in web development, mobile apps, AI, and business process optimization to help companies grow and succeed in the digital age.",
-};
-
-function getResponse(message: string): string {
-  const lowerMessage = message.toLowerCase();
-
-  if (lowerMessage.includes("consult")) return CHATBOT_RESPONSES.services.itConsult;
-  if (lowerMessage.includes("desktop")) return CHATBOT_RESPONSES.services.desktopApp;
-  if (lowerMessage.includes("game")) return CHATBOT_RESPONSES.services.gameDev;
-  if (lowerMessage.includes("procedure")) return CHATBOT_RESPONSES.services.businessProc;
-
-  if (lowerMessage.includes("hello") || lowerMessage.includes("hi") || lowerMessage.includes("hey")) {
-    return CHATBOT_RESPONSES.greetings[Math.floor(Math.random() * CHATBOT_RESPONSES.greetings.length)];
-  }
-
-  if (lowerMessage.includes("web") || lowerMessage.includes("website")) return CHATBOT_RESPONSES.services.web;
-  if (lowerMessage.includes("app") || lowerMessage.includes("mobile")) return CHATBOT_RESPONSES.services.app;
-  if (lowerMessage.includes("plm")) return CHATBOT_RESPONSES.services.plm;
-  if (
-    lowerMessage.includes("ai") ||
-    lowerMessage.includes("artificial intelligence") ||
-    lowerMessage.includes("machine learning")
-  ) {
-    return CHATBOT_RESPONSES.services.ai;
-  }
-  if (lowerMessage.includes("kpo")) return CHATBOT_RESPONSES.services.kpo;
-  if (lowerMessage.includes("bpo")) return CHATBOT_RESPONSES.services.bpo;
-
-  if (lowerMessage.includes("price") || lowerMessage.includes("cost") || lowerMessage.includes("pricing")) {
-    return CHATBOT_RESPONSES.pricing;
-  }
-  if (lowerMessage.includes("contact") || lowerMessage.includes("reach") || lowerMessage.includes("call")) {
-    return CHATBOT_RESPONSES.contact;
-  }
-  if (lowerMessage.includes("company") || lowerMessage.includes("about") || lowerMessage.includes("algonimation")) {
-    return CHATBOT_RESPONSES.company;
-  }
-  if (
-    lowerMessage.includes("service") ||
-    lowerMessage.includes("what do you do") ||
-    lowerMessage.includes("help") ||
-    lowerMessage.includes("offer")
-  ) {
-    return "We offer these services: Web Development, App Development, PLM Customizations, AI Solutions, KPO Services, BPO Services, IT Business Consultation, Desktop Application Development, Game Development, and Business Procedure Development. Which one would you like to know more about?";
-  }
-  if (lowerMessage.includes("difference") && (lowerMessage.includes("kpo") || lowerMessage.includes("bpo"))) {
-    return "Great question! KPO (Knowledge Process Outsourcing) involves specialized knowledge work like research, analytics, and technical writing. BPO (Business Process Outsourcing) covers routine business tasks like customer support, data entry, and administrative work. We offer both depending on your needs.";
-  }
-  if (lowerMessage.includes("technology") || lowerMessage.includes("tools") || lowerMessage.includes("framework")) {
-    return "We use modern technologies including React, Node.js, Python, AI/ML frameworks, cloud platforms, and the latest development tools. Our tech stack is chosen based on your project requirements for optimal performance and scalability.";
-  }
-  if (lowerMessage.includes("time") || lowerMessage.includes("duration") || lowerMessage.includes("how long")) {
-    return "Project timelines vary based on complexity and requirements. Simple websites typically take 2-4 weeks, while complex applications can take 2-6 months. We'll provide a detailed timeline after understanding your specific needs.";
-  }
-
-  return "I don't have information about that specific query. For more detailed assistance, please contact us directly at contact@algonimation.com or use the contact form on our website.";
-}
-
-const HISTORY_STORAGE_KEY = "algonimation_assistant_history_v1";
+const HISTORY_STORAGE_KEY = "algonimation_assistant_v2";
 
 function createInitialMessages(): AssistantMessage[] {
   return [
     {
       id: "welcome-1",
-      text: "Hello! I'm here to help you learn about Algonimation's services. How can I assist you today?",
+      text: "Hi! I'm the Algonimation AI assistant. I can answer questions about our services, products, and how we can help your business. What would you like to know?",
       isBot: true,
       timestamp: new Date().toISOString(),
     },
@@ -139,6 +52,21 @@ function loadMessages(): AssistantMessage[] {
   }
 }
 
+async function fetchGeminiReply(message: string, history: AssistantMessage[]): Promise<string> {
+  const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message,
+      history: history.slice(-10), // send last 10 messages for context
+    }),
+  });
+
+  if (!response.ok) throw new Error("Failed to fetch reply");
+  const data = await response.json();
+  return data.reply || "I'm having trouble right now. Please contact us at contact@algonimation.com or call +91 79762 04815.";
+}
+
 export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
@@ -152,8 +80,8 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
     typeof window !== "undefined" ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false
   );
 
-  const replyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const notificationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
@@ -164,43 +92,42 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
     return () => mq.removeEventListener?.("change", onChange);
   }, []);
 
+  // Show notification badge after 30 seconds
   useEffect(() => {
-    // Show notification after 30 seconds instead of auto-opening
-    if (!isOpen && !showNotification) {
-      notificationTimerRef.current = setTimeout(() => {
-        setShowNotification(true);
-        // Play notification sound
-        try {
-          const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSlzxfPTgjMGHm7A7+OZURE');
-          audio.volume = 0.3;
-          audio.play().catch(() => {});
-        } catch {}
-      }, 30000); // 30 seconds
-    }
-    
-    return () => {
-      if (notificationTimerRef.current) clearTimeout(notificationTimerRef.current);
-    };
+    if (isOpen || showNotification) return;
+    notificationTimerRef.current = setTimeout(() => {
+      setShowNotification(true);
+      try {
+        const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.3);
+      } catch {}
+    }, 30000);
+    return () => { if (notificationTimerRef.current) clearTimeout(notificationTimerRef.current); };
   }, [isOpen, showNotification]);
 
+  // Persist messages
   useEffect(() => {
-    try {
-      window.sessionStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(messages));
-    } catch {
-      // Ignore storage quota errors
-    }
+    try { window.sessionStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(messages)); } catch {}
   }, [messages]);
 
+  // Cleanup on unmount
   useEffect(() => {
-    return () => {
-      if (replyTimerRef.current) clearTimeout(replyTimerRef.current);
-    };
+    return () => { abortRef.current?.abort(); };
   }, []);
 
   const openChat = () => {
     setIsOpen(true);
     setIsMinimized(false);
-    setShowNotification(false); // Hide notification when opening
+    setShowNotification(false);
   };
 
   const minimizeChat = () => {
@@ -214,39 +141,33 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
   };
 
   const handleClearHistory = () => {
-    if (replyTimerRef.current) {
-      clearTimeout(replyTimerRef.current);
-      replyTimerRef.current = null;
-    }
+    abortRef.current?.abort();
     setStatus("idle");
     setErrorMessage(null);
     setAnimateMessageId(null);
     setMessages(createInitialMessages());
   };
 
-  const respondToQuery = (queryText: string) => {
-    if (replyTimerRef.current) clearTimeout(replyTimerRef.current);
+  const respondToQuery = async (queryText: string, currentMessages: AssistantMessage[]) => {
+    abortRef.current?.abort();
     setStatus("thinking");
     setErrorMessage(null);
 
-    const delayMs = reducedMotion ? 120 : 420;
-    replyTimerRef.current = setTimeout(() => {
-      try {
-        const replyText = getResponse(queryText);
-        const botMsg: AssistantMessage = {
-          id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-          text: replyText,
-          isBot: true,
-          timestamp: new Date().toISOString(),
-        };
-        setMessages((prev) => [...prev, botMsg]);
-        setAnimateMessageId(botMsg.id);
-        setStatus("answered");
-      } catch {
-        setStatus("error");
-        setErrorMessage("Could not generate a response. Please try again.");
-      }
-    }, delayMs);
+    try {
+      const reply = await fetchGeminiReply(queryText, currentMessages);
+      const botMsg: AssistantMessage = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        text: reply,
+        isBot: true,
+        timestamp: new Date().toISOString(),
+      };
+      setMessages((prev) => [...prev, botMsg]);
+      setAnimateMessageId(botMsg.id);
+      setStatus("answered");
+    } catch {
+      setStatus("error");
+      setErrorMessage("Something went wrong. Please try again or contact us directly.");
+    }
   };
 
   const sendMessage = (textToSend: string) => {
@@ -259,26 +180,30 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
       isBot: false,
       timestamp: new Date().toISOString(),
     };
+
     setLastUserQuery(trimmed);
-    setMessages((prev) => [...prev, userMsg]);
-    respondToQuery(trimmed);
+    setMessages((prev) => {
+      const updated = [...prev, userMsg];
+      respondToQuery(trimmed, updated);
+      return updated;
+    });
   };
 
   const handleRetry = () => {
     if (!lastUserQuery || status === "thinking") return;
-    respondToQuery(lastUserQuery);
+    respondToQuery(lastUserQuery, messages);
   };
 
   const hasConversation = messages.length > 1;
 
   return (
     <>
-      {/* Floating Assistant Launcher */}
+      {/* Floating Launcher Button */}
       {!isOpen && (
         <motion.button
           type="button"
           onClick={openChat}
-          aria-label={isMinimized || hasConversation ? "Continue Algonimation Assistant chat" : "Open Algonimation Assistant"}
+          aria-label="Open Algonimation AI Assistant"
           className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2 rounded-full border border-[rgba(217,220,225,0.20)] bg-[#101114]/95 px-4 py-3 text-sm font-medium text-[#F5F5F7] shadow-[0_8px_30px_rgba(217,220,225,0.12)] backdrop-blur-md hover:border-[#D9DCE1]/55 hover:shadow-[0_8px_36px_rgba(217,220,225,0.18)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9DCE1]"
           whileHover={reducedMotion ? undefined : { scale: 1.04 }}
           whileTap={reducedMotion ? undefined : { scale: 0.96 }}
@@ -290,16 +215,16 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
             <MessageCircle className="h-3.5 w-3.5 text-[#08090B]" />
             {showNotification && (
               <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500" />
               </span>
             )}
           </span>
           <span className="hidden sm:inline whitespace-nowrap">
-            {isMinimized || hasConversation ? "Continue chat" : "Chat with us"}
+            {hasConversation ? "Continue chat" : "Chat with us"}
           </span>
           {showNotification && (
-            <motion.span 
+            <motion.span
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-semibold"
@@ -310,25 +235,20 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
         </motion.button>
       )}
 
-      {/* Floating Dark Assistant Window / Bottom Sheet */}
+      {/* Chat Window */}
       <AnimatePresence>
         {isOpen && (
           <motion.section
             role="dialog"
-            aria-label="Algonimation Assistant"
-            onKeyDown={(e) => {
-              if (e.key === "Escape") {
-                e.stopPropagation();
-                minimizeChat();
-              }
-            }}
+            aria-label="Algonimation AI Assistant"
+            onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); minimizeChat(); } }}
             initial={reducedMotion ? false : { opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reducedMotion ? undefined : { opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="fixed inset-x-3 bottom-3 sm:inset-x-auto sm:bottom-5 sm:right-5 z-50 flex flex-col w-auto sm:w-[min(410px,calc(100vw-2.5rem))] h-[min(82dvh,560px)] sm:h-[min(560px,calc(100dvh-5.5rem))] rounded-2xl border border-[rgba(217,220,225,0.20)] bg-[#08090B]/95 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.75)] overflow-hidden"
           >
-            {/* Header with static Algonimation Logo */}
+            {/* Header */}
             <header className="shrink-0 flex items-center justify-between gap-3 px-4 py-3 border-b border-[rgba(217,220,225,0.16)] bg-[#101114]">
               <div className="flex items-center gap-3 min-w-0">
                 <img
@@ -343,9 +263,12 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
                   <h3 className="text-sm font-semibold text-[#F5F5F7] leading-tight truncate">
                     Algonimation Assistant
                   </h3>
-                  <p className="text-[11px] text-[#B4B7BE] leading-tight truncate">
-                    AI-powered assistance
-                  </p>
+                  <div className="flex items-center gap-1.5 mt-0.5">
+                    <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
+                    <p className="text-[11px] text-[#B4B7BE] leading-tight truncate">
+                      Powered by Gemini AI
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -364,8 +287,7 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
                 <button
                   type="button"
                   onClick={minimizeChat}
-                  aria-label="Minimize assistant"
-                  title="Minimize assistant"
+                  aria-label="Minimize"
                   className="h-8 w-8 rounded-lg inline-flex items-center justify-center text-[#B4B7BE] hover:text-[#F5F5F7] hover:bg-[#1C1D21] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9DCE1]"
                 >
                   <Minus className="h-4 w-4" />
@@ -373,8 +295,7 @@ export default function Chatbot({ autoOpen = false }: { autoOpen?: boolean }) {
                 <button
                   type="button"
                   onClick={closeChat}
-                  aria-label="Close assistant"
-                  title="Close assistant"
+                  aria-label="Close"
                   className="h-8 w-8 rounded-lg inline-flex items-center justify-center text-[#B4B7BE] hover:text-[#F5F5F7] hover:bg-[#1C1D21] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9DCE1]"
                 >
                   <X className="h-4 w-4" />

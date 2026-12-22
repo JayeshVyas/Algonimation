@@ -11,6 +11,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
 import AlgonimationGlassReveal from "@/components/ui/liquid-glass-logo-reveal";
+import WorldClock from "@/components/ui/world-clock";
 
 const contactFormSchema = insertContactSubmissionSchema.extend({
   email: z.string().email("Please enter a valid email address"),
@@ -22,7 +23,7 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Address",
-    content: "44-47 A, Aashirwad Nagar, Udaipur, India",
+    content: "Aashirwad Nagar, G-Block, Udaipur, Rajasthan 313001",
     accentClass: "border-[rgba(217,220,225,0.22)] bg-[#1C1D21] text-[#F5F5F7]",
     href: undefined,
   },
@@ -267,6 +268,20 @@ export default function Contact() {
             </TiltedCard>
           </motion.div>
         </div>
+        {/* World Clock */}
+        <motion.div
+          className="mt-8"
+          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: reducedMotion ? 0 : 0.1 }}
+          viewport={{ once: true, amount: 0.1 }}
+        >
+          <div className="flex items-center gap-3 mb-5">
+            <h3 className="text-base font-semibold text-[#F5F5F7]">Global Offices</h3>
+            <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#71747C]">Live Time</span>
+          </div>
+          <WorldClock />
+        </motion.div>
       </div>
     </section>
   );
